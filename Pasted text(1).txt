@@ -1,0 +1,1436 @@
+cat > /mnt/user-data/outputs/jalisco-rp-completo.html << 'ENDOFFILE'
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jalisco Roleplay</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C8962A;--gold-l:#E8B84B;--gold-d:#7A5810;
+  --red:#8B1A1A;--dark:#0A0A0F;--dark2:#111118;--dark3:#1A1A24;--dark4:#22222E;
+  --text:#E8E0D0;--muted:#9A9080;--border:rgba(200,150,42,.2);--borderl:rgba(200,150,42,.5);
+  --sidebar:212px;
+}
+body{font-family:'Barlow',sans-serif;background:var(--dark);color:var(--text);min-height:100vh;font-size:14px;overflow-x:hidden}
+
+/* ─── AUTH SCREEN ─── */
+#auth-screen{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:var(--dark)}
+.auth-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(139,26,26,.18) 0%,transparent 70%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(200,150,42,.08) 0%,transparent 60%),#0A0A0F;z-index:0}
+.auth-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(200,150,42,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(200,150,42,.025) 1px,transparent 1px);background-size:60px 60px;z-index:0}
+.auth-nav{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:58px;border-bottom:1px solid var(--border);background:rgba(10,10,15,.85);backdrop-filter:blur(12px)}
+.auth-logo{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;color:var(--gold-l);letter-spacing:.08em}
+.auth-dc{display:flex;align-items:center;gap:7px;padding:5px 13px;background:rgba(88,101,242,.1);border:1px solid rgba(88,101,242,.3);border-radius:6px;color:#8891f2;font-size:.75rem;font-family:'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:all .2s}
+.auth-dc:hover{background:rgba(88,101,242,.2)}
+.auth-main{position:relative;z-index:2;flex:1;display:flex;align-items:center;justify-content:center;padding:2rem 1rem}
+.auth-box{width:100%;max-width:400px;animation:fadeUp .55s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.auth-emblem{text-align:center;margin-bottom:1.8rem}
+.auth-emblem svg{width:74px;height:74px;margin-bottom:.9rem}
+.auth-server-name{font-family:'Cinzel',serif;font-size:1.5rem;font-weight:900;color:var(--gold-l);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.25rem}
+.auth-server-sub{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.auth-card{background:rgba(26,26,36,.95);border:1px solid var(--border);border-radius:12px;padding:2rem;position:relative;overflow:hidden}
+.auth-card::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.auth-tabs{display:flex;gap:.3rem;margin-bottom:1.5rem;background:rgba(10,10,15,.5);padding:3px;border-radius:7px;border:1px solid var(--border)}
+.auth-tab{flex:1;padding:7px;text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);cursor:pointer;border-radius:5px;transition:all .15s}
+.auth-tab.active{background:rgba(200,150,42,.12);color:var(--gold-l);border:1px solid var(--border)}
+.auth-form{display:none}.auth-form.active{display:block}
+.aform-group{margin-bottom:.9rem}
+.aform-label{display:block;font-family:'Barlow Condensed',sans-serif;font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
+.aform-input{width:100%;background:rgba(10,10,15,.8);border:1px solid var(--border);border-radius:7px;padding:10px 12px;font-family:'Barlow',sans-serif;font-size:.85rem;color:var(--text);outline:none;transition:border-color .2s}
+.aform-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,150,42,.08)}
+.aform-input::placeholder{color:rgba(154,144,128,.4)}
+.aform-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.btn-auth{width:100%;background:linear-gradient(135deg,var(--gold-d),var(--gold),var(--gold-l));border:none;border-radius:7px;padding:12px;font-family:'Cinzel',serif;font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#1A1000;cursor:pointer;transition:all .2s;margin-top:.4rem}
+.btn-auth:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(200,150,42,.28)}
+.auth-error{background:rgba(139,26,26,.15);border:1px solid rgba(200,50,50,.25);color:#fca5a5;padding:.65rem .9rem;border-radius:7px;font-size:.77rem;margin-top:.8rem;display:none}
+.auth-success{background:rgba(20,83,45,.15);border:1px solid rgba(74,222,128,.2);color:#86efac;padding:.65rem .9rem;border-radius:7px;font-size:.77rem;margin-top:.8rem;display:none}
+.auth-footer{position:relative;z-index:2;text-align:center;padding:1rem;border-top:1px solid var(--border);font-size:.7rem;color:var(--muted)}
+.auth-footer span{color:var(--gold)}
+
+/* ─── PORTAL ─── */
+#portal-screen{display:none;flex-direction:column;min-height:100vh}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 1.2rem;height:52px;background:rgba(10,10,15,.98);border-bottom:1px solid var(--border);flex-shrink:0;position:sticky;top:0;z-index:50}
+.logo-t{font-family:'Cinzel',serif;font-size:.95rem;font-weight:700;color:var(--gold-l);letter-spacing:.08em}
+.topbar-right{display:flex;align-items:center;gap:.8rem}
+.user-chip{display:flex;align-items:center;gap:6px;padding:4px 10px;background:rgba(200,150,42,.08);border:1px solid var(--border);border-radius:20px;font-size:.75rem;color:var(--muted)}
+.user-chip b{color:var(--text);font-weight:500}
+.body-wrap{display:flex;flex:1;min-height:0}
+
+/* ─── SIDEBAR ─── */
+.sidebar{width:var(--sidebar);background:rgba(10,10,15,.95);border-right:1px solid var(--border);flex-shrink:0;overflow-y:auto;padding:.6rem 0}
+.nav-section{padding:.5rem .8rem .2rem;font-family:'Barlow Condensed',sans-serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(154,144,128,.45);margin-top:.4rem}
+.nav-item{display:flex;align-items:center;gap:8px;padding:7px .9rem;cursor:pointer;transition:all .15s;font-size:.8rem;color:var(--muted);border-left:2px solid transparent}
+.nav-item:hover{color:var(--text);background:rgba(200,150,42,.05)}
+.nav-item.active{color:var(--gold-l);background:rgba(200,150,42,.08);border-left-color:var(--gold)}
+.nav-item i{font-size:14px;width:16px;text-align:center;flex-shrink:0}
+.nav-badge{margin-left:auto;background:#8B1A1A;color:#ffb3b3;font-size:.6rem;padding:1px 5px;border-radius:10px;font-weight:600}
+.nav-badge-gold{margin-left:auto;background:rgba(200,150,42,.2);color:var(--gold-l);font-size:.6rem;padding:1px 5px;border-radius:10px}
+
+/* ─── MAIN CONTENT ─── */
+.main{flex:1;overflow-y:auto;padding:1.2rem}
+.page{display:none}.page.active{display:block}
+.page-header{margin-bottom:1.2rem}
+.page-title{font-family:'Cinzel',serif;font-size:1.05rem;font-weight:700;color:var(--gold-l);margin-bottom:.2rem}
+.page-sub{font-size:.76rem;color:var(--muted)}
+.gold-line{height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin-top:.5rem}
+
+/* ─── GRID / CARDS ─── */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem;margin-bottom:1.2rem}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin-bottom:1.2rem}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.7rem;margin-bottom:1.2rem}
+.card{background:rgba(26,26,36,.9);border:1px solid var(--border);border-radius:10px;padding:1rem;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.card-title{font-family:'Cinzel',serif;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-l);margin-bottom:.5rem;display:flex;align-items:center;gap:5px}
+.stat-num{font-size:1.5rem;font-weight:600;color:var(--text);line-height:1}
+.stat-label{font-size:.7rem;color:var(--muted);margin-top:3px}
+.stat-up{color:#4ade80;font-size:.7rem}.stat-down{color:#f87171;font-size:.7rem}
+
+/* ─── BUTTONS ─── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:6px 12px;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;font-weight:600;cursor:pointer;transition:all .15s;border:none}
+.btn-gold{background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#1A1000}
+.btn-gold:hover{opacity:.9}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.btn-outline:hover{border-color:var(--borderl);color:var(--text)}
+.btn-danger{background:rgba(139,26,26,.8);color:#ffb3b3;border:1px solid rgba(200,50,50,.3)}
+.btn-danger:hover{background:#8B1A1A}
+.btn-success{background:rgba(20,83,45,.8);color:#86efac;border:1px solid rgba(74,222,128,.2)}
+.btn-warn{background:rgba(120,80,0,.8);color:#fcd34d;border:1px solid rgba(251,191,36,.2)}
+.btn-sm{padding:4px 9px;font-size:.68rem}
+.btn-full{width:100%}
+
+/* ─── BADGES ─── */
+.badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:10px;font-size:.62rem;font-weight:600}
+.badge-open{background:rgba(74,222,128,.12);color:#4ade80;border:1px solid rgba(74,222,128,.25)}
+.badge-closed{background:rgba(248,113,113,.12);color:#f87171;border:1px solid rgba(248,113,113,.25)}
+.badge-gold{background:rgba(200,150,42,.12);color:var(--gold-l);border:1px solid var(--border)}
+.badge-blue{background:rgba(59,130,246,.12);color:#93c5fd;border:1px solid rgba(59,130,246,.25)}
+.badge-purple{background:rgba(139,92,246,.12);color:#c4b5fd;border:1px solid rgba(139,92,246,.25)}
+
+/* ─── FORM ─── */
+.form-group{margin-bottom:.9rem}
+.form-label{display:block;font-family:'Barlow Condensed',sans-serif;font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
+.form-input,.form-select,.form-textarea{width:100%;background:rgba(10,10,15,.8);border:1px solid var(--border);border-radius:7px;padding:8px 11px;font-family:'Barlow',sans-serif;font-size:.8rem;color:var(--text);outline:none;transition:border-color .2s}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold)}
+.form-input::placeholder,.form-textarea::placeholder{color:rgba(154,144,128,.4)}
+.form-select option{background:#1A1A24}
+.form-textarea{min-height:75px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+
+/* ─── TABLE ─── */
+.table-wrap{overflow-x:auto;border-radius:8px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:.76rem}
+th{padding:8px 10px;text-align:left;font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);background:rgba(10,10,15,.5);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid rgba(200,150,42,.06);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(200,150,42,.03)}
+.status-pill{display:inline-flex;align-items:center;padding:2px 7px;border-radius:10px;font-size:.62rem;font-weight:600}
+.pill-pending{background:rgba(251,191,36,.1);color:#fbbf24;border:1px solid rgba(251,191,36,.2)}
+.pill-active{background:rgba(74,222,128,.1);color:#4ade80;border:1px solid rgba(74,222,128,.2)}
+.pill-paid{background:rgba(74,222,128,.1);color:#4ade80;border:1px solid rgba(74,222,128,.2)}
+.pill-unpaid{background:rgba(248,113,113,.1);color:#f87171;border:1px solid rgba(248,113,113,.2)}
+.pill-closed{background:rgba(100,100,120,.2);color:var(--muted);border:1px solid rgba(100,100,120,.3)}
+.pill-open{background:rgba(59,130,246,.1);color:#93c5fd;border:1px solid rgba(59,130,246,.2)}
+
+/* ─── TABS ─── */
+.tabs{display:flex;gap:.3rem;margin-bottom:1rem;background:rgba(10,10,15,.5);padding:3px;border-radius:7px;border:1px solid var(--border)}
+.tab{flex:1;padding:5px;text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);cursor:pointer;border-radius:5px;transition:all .15s}
+.tab.active{background:rgba(200,150,42,.12);color:var(--gold-l);border:1px solid var(--border)}
+.tab-content{display:none}.tab-content.active{display:block}
+
+/* ─── ALERTS ─── */
+.alert{padding:.7rem .9rem;border-radius:8px;font-size:.76rem;margin-bottom:.9rem;display:flex;align-items:flex-start;gap:.5rem}
+.alert-info{background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);color:#93c5fd}
+.alert-warn{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.2);color:#fbbf24}
+.alert-success{background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.2);color:#4ade80}
+.alert-danger{background:rgba(139,26,26,.12);border:1px solid rgba(200,50,50,.25);color:#fca5a5}
+
+/* ─── FACCIONES ─── */
+.faccion-card{background:rgba(26,26,36,.9);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:border-color .2s}
+.faccion-card:hover{border-color:var(--borderl)}
+.faccion-banner{height:65px;display:flex;align-items:center;justify-content:center;font-size:1.7rem}
+.faccion-banner.policia{background:linear-gradient(135deg,#0d1f3c,#1a3a6b)}
+.faccion-banner.bomberos{background:linear-gradient(135deg,#3b0000,#8B1A1A)}
+.faccion-banner.ems{background:linear-gradient(135deg,#003b1a,#14532d)}
+.faccion-banner.mecanico{background:linear-gradient(135deg,#1a1400,#4a3800)}
+.faccion-banner.crimen{background:linear-gradient(135deg,#1a0a2e,#3d1f5a)}
+.faccion-banner.taxi{background:linear-gradient(135deg,#1a1400,#5a4a00)}
+.faccion-body{padding:.8rem}
+.faccion-name{font-family:'Cinzel',serif;font-size:.82rem;color:var(--gold-l);margin-bottom:.2rem}
+.faccion-desc{font-size:.7rem;color:var(--muted);line-height:1.35;margin-bottom:.6rem}
+.progress-bar{height:5px;background:rgba(200,150,42,.1);border-radius:3px;overflow:hidden;margin-top:.4rem}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold-d),var(--gold));border-radius:3px}
+
+/* ─── DEPT CARDS ─── */
+.dept-card{background:rgba(26,26,36,.9);border:1px solid var(--border);border-radius:10px;padding:.9rem;cursor:pointer;transition:all .18s;position:relative;overflow:hidden}
+.dept-card:hover,.dept-card.selected{border-color:var(--borderl);background:rgba(200,150,42,.06)}
+.dept-card.selected::after{content:'✓';position:absolute;top:.5rem;right:.7rem;color:var(--gold-l);font-weight:700}
+.dept-icon{font-size:1.4rem;margin-bottom:.3rem}
+.dept-name{font-family:'Cinzel',serif;font-size:.73rem;color:var(--gold-l);margin-bottom:.15rem}
+.dept-desc{font-size:.66rem;color:var(--muted);line-height:1.3}
+
+/* ─── DNI ─── */
+.dni-card{background:linear-gradient(135deg,rgba(26,58,107,.5),rgba(10,10,15,.8));border:1px solid rgba(59,130,246,.2);border-radius:12px;padding:1.1rem;max-width:320px;margin:0 auto 1rem;position:relative;overflow:hidden}
+.dni-card::before{content:'JALISCO ROLEPLAY';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-20deg);font-family:'Cinzel',serif;font-size:2rem;font-weight:900;color:rgba(200,150,42,.04);white-space:nowrap;pointer-events:none;letter-spacing:.1em}
+.dni-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.9rem}
+.dni-country{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.15em;color:#93c5fd}
+.dni-title{font-family:'Cinzel',serif;font-size:.88rem;font-weight:700;color:var(--gold-l)}
+.dni-chip{width:28px;height:20px;background:linear-gradient(135deg,#c8962a,#e8b84b);border-radius:3px;opacity:.8}
+.dni-photo{width:54px;height:64px;background:rgba(10,10,15,.6);border:1px solid rgba(59,130,246,.3);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
+.dni-body{display:flex;gap:.9rem;align-items:flex-start}
+.dni-fields{flex:1}
+.dni-field{margin-bottom:.4rem}
+.dni-field-label{font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(147,197,253,.6);margin-bottom:1px}
+.dni-field-val{font-size:.78rem;color:var(--text);font-weight:500}
+
+/* ─── BANK ─── */
+.bank-balance{text-align:center;padding:1.2rem;background:rgba(10,10,15,.6);border:1px solid var(--border);border-radius:10px;margin-bottom:1rem}
+.bank-label{font-family:'Barlow Condensed',sans-serif;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.bank-amount{font-family:'Cinzel',serif;font-size:2rem;font-weight:700;color:var(--gold-l)}
+.tx-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(200,150,42,.06)}
+.tx-row:last-child{border-bottom:none}
+.tx-left{display:flex;align-items:center;gap:8px}
+.tx-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.tx-in{background:rgba(74,222,128,.1);color:#4ade80}.tx-out{background:rgba(248,113,113,.1);color:#f87171}
+.tx-desc{font-size:.76rem;color:var(--text)}.tx-date{font-size:.66rem;color:var(--muted)}
+.tx-amount{font-size:.82rem;font-weight:600}
+.tx-plus{color:#4ade80}.tx-minus{color:#f87171}
+
+/* ─── MULTAS ─── */
+.multa-card{background:rgba(139,26,26,.08);border:1px solid rgba(200,50,50,.2);border-radius:10px;padding:.9rem;margin-bottom:.7rem}
+.multa-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.3rem}
+.multa-title{font-weight:500;font-size:.8rem;color:#fca5a5}
+.multa-amount{font-family:'Cinzel',serif;font-size:.95rem;color:#f87171;font-weight:700}
+
+/* ─── TICKET ─── */
+.ticket-card{background:rgba(26,26,36,.9);border:1px solid var(--border);border-radius:9px;padding:.9rem;margin-bottom:.7rem;cursor:pointer;transition:border-color .2s}
+.ticket-card:hover{border-color:var(--borderl)}
+
+/* ─── RULES ─── */
+.rule-item{background:rgba(10,10,15,.5);border:1px solid var(--border);border-radius:8px;padding:.8rem;margin-bottom:.6rem;display:flex;gap:.8rem;align-items:flex-start}
+.rule-num{width:26px;height:26px;border-radius:6px;background:rgba(200,150,42,.15);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:.68rem;color:var(--gold-l);flex-shrink:0;font-weight:700}
+.rule-text{font-size:.78rem;color:var(--text);line-height:1.45;flex:1}
+.rule-text b{color:var(--gold-l)}
+
+/* ─── STAFF ─── */
+.member-card{background:rgba(26,26,36,.9);border:1px solid var(--border);border-radius:10px;padding:.9rem;text-align:center;transition:border-color .2s}
+.member-card:hover{border-color:var(--borderl)}
+.member-avatar{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin:0 auto .6rem}
+.member-name{font-family:'Cinzel',serif;font-size:.8rem;color:var(--gold-l);margin-bottom:.15rem}
+.member-role{font-size:.67rem;color:var(--muted);margin-bottom:.4rem}
+
+/* ─── SOCIAL ─── */
+.social-card{background:rgba(26,26,36,.9);border:1px solid var(--border);border-radius:10px;padding:.9rem;display:flex;align-items:center;gap:.9rem;transition:border-color .2s}
+.social-card:hover{border-color:var(--borderl)}
+.social-icon{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.social-name{font-size:.8rem;font-weight:500;color:var(--text);margin-bottom:2px}
+.social-link{font-size:.72rem;color:var(--gold);text-decoration:none}
+
+/* ─── ROL TAGS ─── */
+.rol-tag{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:10px;font-size:.68rem;font-weight:600;margin:3px}
+
+/* ─── BAN CARD ─── */
+.ban-card{background:rgba(139,26,26,.07);border:1px solid rgba(200,50,50,.18);border-radius:8px;padding:.8rem;margin-bottom:.6rem;display:flex;justify-content:space-between;align-items:center}
+
+/* ─── MODAL ─── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal{background:var(--dark3);border:1px solid var(--borderl);border-radius:12px;padding:1.3rem;width:100%;max-width:400px;position:relative;max-height:85vh;overflow-y:auto}
+.modal-title{font-family:'Cinzel',serif;font-size:.9rem;color:var(--gold-l);margin-bottom:.9rem;padding-bottom:.6rem;border-bottom:1px solid var(--border)}
+.modal-close{position:absolute;top:.7rem;right:.7rem;background:rgba(200,150,42,.1);border:1px solid var(--border);color:var(--muted);width:24px;height:24px;border-radius:5px;cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{color:var(--text)}
+
+/* ─── TOAST ─── */
+.toast{position:fixed;bottom:1rem;right:1rem;background:rgba(26,26,36,.98);border:1px solid var(--gold);border-radius:8px;padding:.65rem .9rem;font-size:.78rem;color:var(--text);z-index:999;transform:translateY(60px);opacity:0;transition:all .3s;max-width:240px;pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ─── EDITOR ─── */
+.editor-btn{position:fixed;bottom:1rem;right:1rem;z-index:100;background:var(--gold);color:#1A1000;border:none;border-radius:30px;padding:7px 14px;font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px}
+.editor-btn:hover{background:var(--gold-l)}
+.editor-panel{position:fixed;top:0;right:0;width:270px;height:100%;background:rgba(10,10,15,.99);border-left:1px solid var(--border);z-index:300;overflow-y:auto;padding:1rem;transform:translateX(100%);transition:transform .3s}
+.editor-panel.open{transform:translateX(0)}
+.ep-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;padding-bottom:.7rem;border-bottom:1px solid var(--border)}
+.ep-title{font-family:'Cinzel',serif;font-size:.82rem;color:var(--gold-l)}
+.ep-close{background:none;border:1px solid var(--border);color:var(--muted);width:24px;height:24px;border-radius:5px;cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.ep-section{margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid rgba(200,150,42,.08)}
+.ep-section:last-child{border-bottom:none}
+.ep-section-title{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-family:'Barlow Condensed',sans-serif;margin-bottom:.7rem}
+.ep-field{margin-bottom:.6rem}
+.ep-label{display:block;font-size:.66rem;color:var(--muted);margin-bottom:.25rem}
+.ep-input{width:100%;background:rgba(10,10,15,.8);border:1px solid var(--border);border-radius:5px;padding:6px 8px;font-size:.76rem;color:var(--text);outline:none}
+.ep-input:focus{border-color:var(--gold)}
+.ep-color-row{display:flex;gap:7px;align-items:center}
+.ep-swatch{width:30px;height:30px;border-radius:5px;border:1px solid var(--border);overflow:hidden;padding:2px}
+.ep-swatch input{width:100%;height:100%;border:none;padding:0;cursor:pointer;background:none}
+.ep-export{width:100%;background:linear-gradient(135deg,var(--gold-d),var(--gold));border:none;border-radius:7px;padding:8px;font-family:'Barlow Condensed',sans-serif;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:#1A1000;font-weight:700;cursor:pointer;margin-top:.4rem}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ AUTH SCREEN ═══════════════════ -->
+<div id="auth-screen">
+  <div class="auth-bg"></div>
+  <div class="auth-grid"></div>
+  <nav class="auth-nav">
+    <span class="auth-logo" id="auth-logo-name">Jalisco Roleplay</span>
+    <a href="https://discord.gg/tvFb5S3V" target="_blank" class="auth-dc">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.079.11 18.1.13 18.11a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+      Discord
+    </a>
+  </nav>
+  <div class="auth-main">
+    <div class="auth-box">
+      <div class="auth-emblem">
+        <svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="sg" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#C8962A"/><stop offset="100%" stop-color="#5A3F0A"/></radialGradient>
+            <linearGradient id="stg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E8B84B"/><stop offset="100%" stop-color="#C8962A"/></linearGradient>
+          </defs>
+          <path d="M45 6 L78 20 L78 50 Q78 70 45 84 Q12 70 12 50 L12 20 Z" fill="url(#sg)" stroke="#C8962A" stroke-width="1.5"/>
+          <path d="M45 12 L72 24 L72 50 Q72 67 45 79 Q18 67 18 50 L18 24 Z" fill="rgba(10,10,15,0.6)" stroke="rgba(200,150,42,0.3)" stroke-width="0.5"/>
+          <polygon points="45,25 48,35 59,35 50,41 53,52 45,46 37,52 40,41 31,35 42,35" fill="url(#stg)"/>
+          <rect x="22" y="63" width="46" height="9" rx="2" fill="rgba(200,150,42,0.15)" stroke="rgba(200,150,42,0.4)" stroke-width="0.5"/>
+          <text x="45" y="71" text-anchor="middle" font-family="Barlow Condensed" font-size="5.5" font-weight="600" letter-spacing="1.5" fill="#C8962A">JALISCO</text>
+        </svg>
+        <div class="auth-server-name" id="auth-server-name">Jalisco Roleplay</div>
+        <div class="auth-server-sub" id="auth-server-sub">Servidor de Roleplay · Est. 2024</div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <div class="auth-tab active" onclick="switchAuthTab('login',this)">Iniciar sesión</div>
+          <div class="auth-tab" onclick="switchAuthTab('register',this)">Crear cuenta</div>
+        </div>
+
+        <!-- LOGIN -->
+        <div class="auth-form active" id="form-login">
+          <div class="aform-group">
+            <label class="aform-label">Usuario</label>
+            <input class="aform-input" id="l-user" placeholder="tu_usuario" autocomplete="username">
+          </div>
+          <div class="aform-group">
+            <label class="aform-label">Contraseña</label>
+            <input class="aform-input" type="password" id="l-pass" placeholder="••••••••" autocomplete="current-password">
+          </div>
+          <button class="btn-auth" onclick="doLogin()">Entrar al servidor</button>
+          <div class="auth-error" id="login-error"></div>
+        </div>
+
+        <!-- REGISTER -->
+        <div class="auth-form" id="form-register">
+          <div class="aform-row">
+            <div class="aform-group">
+              <label class="aform-label">Nombre</label>
+              <input class="aform-input" id="r-nombre" placeholder="Juan">
+            </div>
+            <div class="aform-group">
+              <label class="aform-label">Apellido</label>
+              <input class="aform-input" id="r-apellido" placeholder="García">
+            </div>
+          </div>
+          <div class="aform-group">
+            <label class="aform-label">Usuario</label>
+            <input class="aform-input" id="r-user" placeholder="tu_usuario">
+          </div>
+          <div class="aform-group">
+            <label class="aform-label">Correo electrónico</label>
+            <input class="aform-input" type="email" id="r-email" placeholder="correo@ejemplo.com">
+          </div>
+          <div class="aform-row">
+            <div class="aform-group">
+              <label class="aform-label">Contraseña</label>
+              <input class="aform-input" type="password" id="r-pass" placeholder="••••••••">
+            </div>
+            <div class="aform-group">
+              <label class="aform-label">Confirmar</label>
+              <input class="aform-input" type="password" id="r-pass2" placeholder="••••••••">
+            </div>
+          </div>
+          <div class="aform-group">
+            <label class="aform-label">Fecha de nacimiento</label>
+            <input class="aform-input" type="date" id="r-fecha">
+          </div>
+          <button class="btn-auth" onclick="doRegister()">Crear cuenta</button>
+          <div class="auth-error" id="register-error"></div>
+          <div class="auth-success" id="register-success"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="auth-footer">&copy; 2024 <span id="auth-footer-name">Jalisco Roleplay</span> · Todos los derechos reservados</div>
+</div>
+
+<!-- ═══════════════════ PORTAL SCREEN ═══════════════════ -->
+<div id="portal-screen" style="display:none">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span class="logo-t" id="topbar-server-name">Jalisco Roleplay</span>
+  <div class="topbar-right">
+    <div class="user-chip"><i class="ti ti-user" style="font-size:12px"></i> <b id="topbar-username">Usuario</b></div>
+    <button class="btn btn-outline btn-sm" onclick="doLogout()"><i class="ti ti-logout" style="font-size:11px"></i> Salir</button>
+  </div>
+</div>
+
+<div class="body-wrap">
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="nav-section">General</div>
+  <div class="nav-item active" onclick="goPage('inicio',this)"><i class="ti ti-home"></i> Inicio</div>
+  <div class="nav-item" onclick="goPage('dni',this)"><i class="ti ti-id-badge"></i> Mi DNI</div>
+  <div class="nav-item" onclick="goPage('banco',this)"><i class="ti ti-building-bank"></i> Banco</div>
+
+  <div class="nav-section">Facciones</div>
+  <div class="nav-item" onclick="goPage('facciones',this)"><i class="ti ti-shield-half"></i> Facciones</div>
+  <div class="nav-item" onclick="goPage('policia',this)"><i class="ti ti-badge"></i> Departamentos</div>
+  <div class="nav-item" onclick="goPage('solicitud',this)"><i class="ti ti-clipboard-text"></i> Mi Solicitud</div>
+
+  <div class="nav-section">Ciudadano</div>
+  <div class="nav-item" onclick="goPage('multas',this)"><i class="ti ti-receipt-tax"></i> Mis Multas <span class="nav-badge" id="multas-badge">2</span></div>
+  <div class="nav-item" onclick="goPage('soporte',this)"><i class="ti ti-headset"></i> Soporte</div>
+  <div class="nav-item" onclick="goPage('reglas-gen',this)"><i class="ti ti-list-check"></i> Reglas Generales</div>
+  <div class="nav-item" onclick="goPage('reglas-rol',this)"><i class="ti ti-masks-theater"></i> Reglas de Rol</div>
+  <div class="nav-item" onclick="goPage('leyes',this)"><i class="ti ti-gavel"></i> Código Penal</div>
+
+  <div class="nav-section">Policía</div>
+  <div class="nav-item" onclick="goPage('emitir-multa',this)"><i class="ti ti-writing"></i> Emitir Multa</div>
+  <div class="nav-item" onclick="goPage('registros',this)"><i class="ti ti-database"></i> Registros</div>
+
+  <div class="nav-section">Staff</div>
+  <div class="nav-item" onclick="goPage('staff-panel',this)"><i class="ti ti-shield-check"></i> Panel Staff <span class="nav-badge-gold">ADM</span></div>
+  <div class="nav-item" onclick="goPage('roles',this)"><i class="ti ti-tag"></i> Roles</div>
+  <div class="nav-item" onclick="goPage('miembros-staff',this)"><i class="ti ti-crown"></i> Equipo Staff</div>
+
+  <div class="nav-section">Servidor</div>
+  <div class="nav-item" onclick="goPage('redes',this)"><i class="ti ti-share"></i> Redes Sociales</div>
+  <div class="nav-item" onclick="goPage('noticias',this)"><i class="ti ti-news"></i> Noticias</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- ── INICIO ── -->
+<div class="page active" id="page-inicio">
+  <div class="page-header"><div class="page-title">Panel Ciudadano</div><div class="page-sub">Estado general de tu cuenta en Jalisco Roleplay</div><div class="gold-line"></div></div>
+  <div class="grid4">
+    <div class="card"><div class="stat-label">Saldo bancario</div><div class="stat-num">$<span id="saldo-display">0</span></div><div class="stat-up">↑ En regla</div></div>
+    <div class="card"><div class="stat-label">Facción actual</div><div class="stat-num" style="font-size:.9rem;margin-top:.3rem" id="faccion-display">Ninguna</div><div class="stat-label">Sin asignar</div></div>
+    <div class="card"><div class="stat-label">Multas pendientes</div><div class="stat-num" style="color:#f87171" id="inicio-multas">2</div><div class="stat-down">Pendientes de pago</div></div>
+    <div class="card"><div class="stat-label">Tickets abiertos</div><div class="stat-num">1</div><div class="stat-up" style="color:#fbbf24">En revisión</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-clock-hour-4" style="font-size:13px"></i> Actividad reciente</div>
+      <div id="tx-list">
+        <div class="tx-row"><div class="tx-left"><div class="tx-icon tx-in"><i class="ti ti-arrow-down" style="font-size:11px"></i></div><div><div class="tx-desc">Saldo inicial</div><div class="tx-date">Hoy</div></div></div><div class="tx-amount tx-plus">+$5,000</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-bell" style="font-size:13px"></i> Alertas</div>
+      <div class="alert alert-warn"><i class="ti ti-alert-triangle" style="font-size:12px;flex-shrink:0"></i> Tienes multas sin pagar. Págalas para evitar sanciones.</div>
+      <div class="alert alert-info"><i class="ti ti-info-circle" style="font-size:12px;flex-shrink:0"></i> Solicita ingresar a una facción desde el menú.</div>
+      <div class="alert alert-success"><i class="ti ti-check" style="font-size:12px;flex-shrink:0"></i> DNI activo y vigente.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem">
+        <button class="btn btn-gold btn-sm" onclick="goPageBtn('banco')"><i class="ti ti-building-bank" style="font-size:11px"></i> Banco</button>
+        <button class="btn btn-outline btn-sm" onclick="goPageBtn('multas')"><i class="ti ti-receipt-tax" style="font-size:11px"></i> Multas</button>
+        <button class="btn btn-outline btn-sm" onclick="goPageBtn('facciones')"><i class="ti ti-shield-half" style="font-size:11px"></i> Facciones</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── DNI ── -->
+<div class="page" id="page-dni">
+  <div class="page-header"><div class="page-title">Documento Nacional de Identidad</div><div class="page-sub">Tu identidad oficial dentro del servidor</div><div class="gold-line"></div></div>
+  <div class="dni-card">
+    <div class="dni-header"><div><div class="dni-country">ESTADO DE JALISCO</div><div class="dni-title">CÉDULA DE IDENTIDAD</div></div><div class="dni-chip"></div></div>
+    <div class="dni-body">
+      <div class="dni-photo"><i class="ti ti-user" style="color:var(--muted)"></i></div>
+      <div class="dni-fields">
+        <div class="dni-field"><div class="dni-field-label">Nombre completo</div><div class="dni-field-val" id="dni-nombre">—</div></div>
+        <div class="dni-field"><div class="dni-field-label">Número DNI</div><div class="dni-field-val" id="dni-num">—</div></div>
+        <div class="dni-field"><div class="dni-field-label">Fecha de nacimiento</div><div class="dni-field-val" id="dni-fecha">—</div></div>
+        <div class="dni-field"><div class="dni-field-label">Facción / Depto.</div><div class="dni-field-val" id="dni-faccion">Civil</div></div>
+        <div class="dni-field"><div class="dni-field-label">Usuario</div><div class="dni-field-val" id="dni-usuario">—</div></div>
+      </div>
+    </div>
+    <div style="margin-top:.7rem;padding-top:.6rem;border-top:1px solid rgba(59,130,246,.15);display:flex;justify-content:space-between;align-items:center">
+      <span style="font-family:monospace;font-size:.5rem;color:rgba(147,197,253,.3)" id="dni-mrz">JRP000000000</span>
+      <span class="badge badge-open" style="font-size:.58rem">ACTIVO</span>
+    </div>
+  </div>
+  <div style="display:flex;gap:.6rem;justify-content:center;margin-bottom:1rem">
+    <button class="btn btn-gold btn-sm" onclick="showToast('DNI descargado')"><i class="ti ti-download" style="font-size:11px"></i> Descargar</button>
+    <button class="btn btn-outline btn-sm" onclick="openModal('modal-dni')"><i class="ti ti-edit" style="font-size:11px"></i> Editar</button>
+  </div>
+</div>
+
+<!-- ── BANCO ── -->
+<div class="page" id="page-banco">
+  <div class="page-header"><div class="page-title">Banco de Jalisco</div><div class="page-sub">Administra tu dinero en el servidor</div><div class="gold-line"></div></div>
+  <div class="bank-balance"><div class="bank-label">Saldo disponible</div><div class="bank-amount">$<span id="bank-amount">0</span></div><div style="font-size:.7rem;color:var(--muted);margin-top:.3rem" id="bank-cuenta">Cuenta N° JRP-000000</div></div>
+  <div class="tabs"><div class="tab active" onclick="switchTab('banco','historial',this)">Historial</div><div class="tab" onclick="switchTab('banco','transferir',this)">Transferir</div><div class="tab" onclick="switchTab('banco','depositar',this)">Dep/Retirar</div></div>
+  <div class="tab-content active" id="banco-historial">
+    <div class="card"><div class="card-title"><i class="ti ti-list" style="font-size:13px"></i> Movimientos</div><div id="bank-tx-list"><div style="text-align:center;padding:1rem;color:var(--muted);font-size:.78rem">Sin movimientos aún</div></div></div>
+  </div>
+  <div class="tab-content" id="banco-transferir">
+    <div class="card"><div class="card-title"><i class="ti ti-send" style="font-size:13px"></i> Transferir</div>
+      <div class="form-group"><label class="form-label">Destinatario (usuario)</label><input class="form-input" id="tf-dest" placeholder="usuario_destino"></div>
+      <div class="form-group"><label class="form-label">Monto ($)</label><input class="form-input" id="tf-amount" type="number" placeholder="0"></div>
+      <div class="form-group"><label class="form-label">Concepto</label><input class="form-input" id="tf-concepto" placeholder="Ej. Pago de deuda"></div>
+      <button class="btn btn-gold btn-full" onclick="doTransfer()"><i class="ti ti-send" style="font-size:11px"></i> Confirmar</button>
+    </div>
+  </div>
+  <div class="tab-content" id="banco-depositar">
+    <div class="grid2">
+      <div class="card"><div class="card-title"><i class="ti ti-plus" style="font-size:13px"></i> Depositar</div><div class="form-group" style="margin-top:.5rem"><input class="form-input" id="dep-amount" type="number" placeholder="0"></div><button class="btn btn-success btn-full" onclick="doDeposit()">Depositar</button></div>
+      <div class="card"><div class="card-title"><i class="ti ti-minus" style="font-size:13px"></i> Retirar</div><div class="form-group" style="margin-top:.5rem"><input class="form-input" id="ret-amount" type="number" placeholder="0"></div><button class="btn btn-danger btn-full" onclick="doRetiro()">Retirar</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FACCIONES ── -->
+<div class="page" id="page-facciones">
+  <div class="page-header"><div class="page-title">Facciones del Servidor</div><div class="page-sub">Solicita unirte a una facción activa</div><div class="gold-line"></div></div>
+  <div class="alert alert-info"><i class="ti ti-info-circle" style="font-size:12px;flex-shrink:0"></i> Solo puedes pertenecer a una facción a la vez. Las solicitudes son revisadas por el staff en 24-48h.</div>
+  <div class="grid3">
+    <div class="faccion-card"><div class="faccion-banner policia">🚔</div><div class="faccion-body"><div class="faccion-name">Departamento de Policía</div><div class="faccion-desc">Mantén el orden. Múltiples departamentos disponibles.</div><div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.5rem"><span class="badge badge-open">Abierto</span><span class="badge badge-blue">18 miembros</span></div><div class="progress-bar"><div class="progress-fill" style="width:72%"></div></div><div style="font-size:.62rem;color:var(--muted);margin:.3rem 0 .6rem">18/25</div><button class="btn btn-gold btn-full btn-sm" onclick="goPageBtn('policia')">Ver departamentos</button></div></div>
+    <div class="faccion-card"><div class="faccion-banner bomberos">🚒</div><div class="faccion-body"><div class="faccion-name">Cuerpo de Bomberos</div><div class="faccion-desc">Emergencias, incendios y primeros auxilios.</div><div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.5rem"><span class="badge badge-open">Abierto</span><span class="badge badge-blue">9 miembros</span></div><div class="progress-bar"><div class="progress-fill" style="width:45%"></div></div><div style="font-size:.62rem;color:var(--muted);margin:.3rem 0 .6rem">9/20</div><button class="btn btn-gold btn-full btn-sm" onclick="solicitarFaccion('Bomberos')">Solicitar ingreso</button></div></div>
+    <div class="faccion-card"><div class="faccion-banner ems">🏥</div><div class="faccion-body"><div class="faccion-name">Servicios Médicos (EMS)</div><div class="faccion-desc">Salva vidas. Responde a accidentes y emergencias.</div><div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.5rem"><span class="badge badge-open">Abierto</span><span class="badge badge-blue">7 miembros</span></div><div class="progress-bar"><div class="progress-fill" style="width:35%"></div></div><div style="font-size:.62rem;color:var(--muted);margin:.3rem 0 .6rem">7/20</div><button class="btn btn-gold btn-full btn-sm" onclick="solicitarFaccion('EMS')">Solicitar ingreso</button></div></div>
+    <div class="faccion-card"><div class="faccion-banner mecanico">🔧</div><div class="faccion-body"><div class="faccion-name">Taller Mecánico</div><div class="faccion-desc">Repara vehículos, grúas y personalizaciones.</div><div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.5rem"><span class="badge badge-open">Abierto</span><span class="badge badge-blue">5 miembros</span></div><div class="progress-bar"><div class="progress-fill" style="width:25%"></div></div><div style="font-size:.62rem;color:var(--muted);margin:.3rem 0 .6rem">5/20</div><button class="btn btn-gold btn-full btn-sm" onclick="solicitarFaccion('Taller Mecánico')">Solicitar ingreso</button></div></div>
+    <div class="faccion-card"><div class="faccion-banner crimen">💀</div><div class="faccion-body"><div class="faccion-name">Organización Criminal</div><div class="faccion-desc">Opera en las sombras. Solo para RP avanzado.</div><div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.5rem"><span class="badge badge-closed">Restringido</span><span class="badge badge-blue">12 miembros</span></div><div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div><div style="font-size:.62rem;color:var(--muted);margin:.3rem 0 .6rem">12/15</div><button class="btn btn-outline btn-full btn-sm" onclick="showToast('Requiere aprobación especial del staff')">Ver requisitos</button></div></div>
+    <div class="faccion-card"><div class="faccion-banner taxi">🚕</div><div class="faccion-body"><div class="faccion-name">Empresa de Taxis</div><div class="faccion-desc">Transporta ciudadanos y genera ingresos legales.</div><div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.5rem"><span class="badge badge-open">Abierto</span><span class="badge badge-blue">6 miembros</span></div><div class="progress-bar"><div class="progress-fill" style="width:30%"></div></div><div style="font-size:.62rem;color:var(--muted);margin:.3rem 0 .6rem">6/20</div><button class="btn btn-gold btn-full btn-sm" onclick="solicitarFaccion('Empresa de Taxis')">Solicitar ingreso</button></div></div>
+  </div>
+</div>
+
+<!-- ── DEPARTAMENTOS POLICÍA ── -->
+<div class="page" id="page-policia">
+  <div class="page-header"><div class="page-title">Departamentos de Policía</div><div class="page-sub">Selecciona el departamento al que deseas postularte</div><div class="gold-line"></div></div>
+  <div class="alert alert-info"><i class="ti ti-info-circle" style="font-size:12px;flex-shrink:0"></i> Cada departamento tiene funciones distintas. Solo puedes pertenecer a uno.</div>
+  <div class="grid3" id="dept-grid">
+    <div class="dept-card" onclick="selectDept(this,'Policía Estatal')"><div class="dept-icon">🏛️</div><div class="dept-name">Estatal</div><div class="dept-desc">Opera a nivel estatal. Alta jerarquía y casos complejos.</div></div>
+    <div class="dept-card" onclick="selectDept(this,'Seguridad')"><div class="dept-icon">🔒</div><div class="dept-name">Seguridad</div><div class="dept-desc">Protección de instalaciones gubernamentales y privadas.</div></div>
+    <div class="dept-card" onclick="selectDept(this,'Marina')"><div class="dept-icon">⚓</div><div class="dept-name">Marina</div><div class="dept-desc">Control marítimo, costas y operaciones acuáticas.</div></div>
+    <div class="dept-card" onclick="selectDept(this,'Ejército')"><div class="dept-icon">🪖</div><div class="dept-name">Ejército</div><div class="dept-desc">Fuerzas armadas. Alta disciplina y orden interno.</div></div>
+    <div class="dept-card" onclick="selectDept(this,'Tránsito')"><div class="dept-icon">🚦</div><div class="dept-name">Tránsito</div><div class="dept-desc">Regulación vial, multas de tráfico y accidentes.</div></div>
+    <div class="dept-card" onclick="selectDept(this,'Municipal')"><div class="dept-icon">🏙️</div><div class="dept-name">Municipal</div><div class="dept-desc">Patrullaje urbano y respuesta a llamadas ciudadanas.</div></div>
+    <div class="dept-card" onclick="selectDept(this,'Nacional')"><div class="dept-icon">🇲🇽</div><div class="dept-name">Nacional</div><div class="dept-desc">Operaciones de nivel nacional e investigación federal.</div></div>
+    <div class="dept-card" onclick="selectDept(this,'LA — Guardia Civil')"><div class="dept-icon">⚖️</div><div class="dept-name">LA</div><div class="dept-desc">Guardia civil. Operaciones especiales y seguridad urbana.</div></div>
+    <div class="dept-card" onclick="selectDept(this,'DEA')"><div class="dept-icon">💊</div><div class="dept-name">DEA</div><div class="dept-desc">Agencia antidroga. Infiltración y operaciones encubiertas.</div></div>
+  </div>
+  <div class="card" id="dept-form" style="display:none;margin-top:.9rem">
+    <div class="card-title"><i class="ti ti-clipboard-text" style="font-size:13px"></i> Solicitud — <span id="dept-selected-name">Departamento</span></div>
+    <div class="form-group"><label class="form-label">¿Por qué quieres unirte?</label><textarea class="form-textarea" id="dept-razon" placeholder="Explica tu motivación..."></textarea></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Horas de juego</label><input class="form-input" id="dept-horas" type="number" placeholder="0"></div>
+      <div class="form-group"><label class="form-label">Experiencia previa</label><select class="form-select" id="dept-exp"><option>Sí, tengo experiencia</option><option>Soy principiante</option></select></div>
+    </div>
+    <button class="btn btn-gold" onclick="confirmarDept()"><i class="ti ti-send" style="font-size:11px"></i> Enviar solicitud</button>
+    <button class="btn btn-outline btn-sm" style="margin-left:.5rem" onclick="document.getElementById('dept-form').style.display='none'">Cancelar</button>
+  </div>
+</div>
+
+<!-- ── SOLICITUD ── -->
+<div class="page" id="page-solicitud">
+  <div class="page-header"><div class="page-title">Mi Solicitud</div><div class="page-sub">Seguimiento de tu postulación activa</div><div class="gold-line"></div></div>
+  <div class="card" id="sol-pendiente" style="display:none">
+    <div class="card-title"><i class="ti ti-clipboard-check" style="font-size:13px"></i> Solicitud en curso</div>
+    <div style="display:flex;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid var(--border)"><span class="form-label" style="margin:0">Facción/Depto.</span><span id="sol-faccion" style="color:var(--gold-l);font-weight:500">—</span></div>
+    <div style="display:flex;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid var(--border)"><span class="form-label" style="margin:0">Fecha</span><span id="sol-fecha">—</span></div>
+    <div style="display:flex;justify-content:space-between;padding:.7rem 0"><span class="form-label" style="margin:0">Estado</span><span class="status-pill pill-pending">En revisión</span></div>
+    <div class="alert alert-warn" style="margin-top:.7rem"><i class="ti ti-clock" style="font-size:12px;flex-shrink:0"></i> Revisión en 24-48 horas. El staff te contactará.</div>
+    <button class="btn btn-danger btn-sm" onclick="cancelarSolicitud()"><i class="ti ti-x" style="font-size:11px"></i> Cancelar solicitud</button>
+  </div>
+  <div class="card" id="sol-vacia">
+    <div style="text-align:center;padding:1.5rem;color:var(--muted)"><i class="ti ti-clipboard-x" style="font-size:1.8rem;display:block;margin-bottom:.7rem"></i><div style="font-size:.82rem;margin-bottom:.9rem">No tienes ninguna solicitud activa.</div><button class="btn btn-gold btn-sm" onclick="goPageBtn('facciones')">Ver facciones</button></div>
+  </div>
+</div>
+
+<!-- ── MULTAS ── -->
+<div class="page" id="page-multas">
+  <div class="page-header"><div class="page-title">Mis Multas</div><div class="page-sub">Gestiona y paga tus infracciones pendientes</div><div class="gold-line"></div></div>
+  <div class="grid2" style="margin-bottom:.9rem">
+    <div class="card"><div class="stat-label">Total adeudado</div><div class="stat-num" style="color:#f87171">$<span id="total-multas">3,200</span></div></div>
+    <div class="card"><div class="stat-label">Sin pagar</div><div class="stat-num" style="color:#f87171"><span id="num-multas">2</span></div></div>
+  </div>
+  <div class="multa-card" id="multa-1"><div class="multa-header"><div><div class="multa-title">Exceso de velocidad — Zona urbana</div><div style="font-size:.68rem;color:var(--muted)">Oficial Torres · 04/12 · Art. CP-201</div></div><div style="text-align:right"><div class="multa-amount">$1,700</div><span class="status-pill pill-unpaid">Sin pagar</span></div></div><div style="display:flex;gap:.5rem;margin-top:.6rem"><button class="btn btn-gold btn-sm" onclick="pagarMulta('multa-1',1700)"><i class="ti ti-credit-card" style="font-size:11px"></i> Pagar</button><button class="btn btn-outline btn-sm" onclick="showToast('Apelación enviada al staff')"><i class="ti ti-gavel" style="font-size:11px"></i> Apelar</button></div></div>
+  <div class="multa-card" id="multa-2"><div class="multa-header"><div><div class="multa-title">Conducir sin licencia</div><div style="font-size:.68rem;color:var(--muted)">Oficial Ramírez · 02/12 · Art. CP-215</div></div><div style="text-align:right"><div class="multa-amount">$1,500</div><span class="status-pill pill-unpaid">Sin pagar</span></div></div><div style="display:flex;gap:.5rem;margin-top:.6rem"><button class="btn btn-gold btn-sm" onclick="pagarMulta('multa-2',1500)"><i class="ti ti-credit-card" style="font-size:11px"></i> Pagar</button><button class="btn btn-outline btn-sm" onclick="showToast('Apelación enviada')"><i class="ti ti-gavel" style="font-size:11px"></i> Apelar</button></div></div>
+</div>
+
+<!-- ── SOPORTE ── -->
+<div class="page" id="page-soporte">
+  <div class="page-header"><div class="page-title">Soporte</div><div class="page-sub">Abre un ticket para recibir ayuda del staff</div><div class="gold-line"></div></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-plus" style="font-size:13px"></i> Nuevo ticket</div>
+      <div class="form-group"><label class="form-label">Categoría</label><select class="form-select" id="ticket-cat"><option>Problema técnico</option><option>Reporte de jugador</option><option>Apelación de ban</option><option>Consulta de reglas</option><option>Error en economía</option><option>Otro</option></select></div>
+      <div class="form-group"><label class="form-label">Asunto</label><input class="form-input" id="ticket-asunto" placeholder="Describe el problema brevemente"></div>
+      <div class="form-group"><label class="form-label">Descripción</label><textarea class="form-textarea" id="ticket-desc" placeholder="Detalla lo ocurrido..."></textarea></div>
+      <button class="btn btn-gold btn-full" onclick="crearTicket()"><i class="ti ti-send" style="font-size:11px"></i> Abrir ticket</button>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-list" style="font-size:13px"></i> Mis tickets</div>
+      <div class="ticket-card" onclick="showToast('Staff: Estamos revisando el caso')"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-size:.8rem;font-weight:500">#0042 — Problema técnico</div><div style="font-size:.68rem;color:var(--muted)">05/12 · Media</div></div><span class="status-pill pill-open">Abierto</span></div><div style="font-size:.72rem;color:var(--muted);margin-top:.3rem">No puedo conectarme al servidor...</div></div>
+      <a href="https://discord.gg/tvFb5S3V" target="_blank" class="btn btn-outline btn-full btn-sm" style="text-decoration:none;display:flex;margin-top:.8rem"><i class="ti ti-brand-discord" style="font-size:12px"></i> Discord del servidor</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── REGLAS GENERALES ── -->
+<div class="page" id="page-reglas-gen">
+  <div class="page-header"><div class="page-title">Reglas Generales</div><div class="page-sub">Normas de conducta obligatorias para todos los miembros</div><div class="gold-line"></div></div>
+  <div class="alert alert-warn"><i class="ti ti-alert-triangle" style="font-size:12px;flex-shrink:0"></i> El desconocimiento de las reglas no exime de su cumplimiento.</div>
+  <div id="reglas-gen-lista">
+    <div class="rule-item"><div class="rule-num">1</div><div class="rule-text"><b>Respeto absoluto:</b> Se prohíbe el insulto, acoso o discriminación hacia otros jugadores dentro o fuera del servidor.</div></div>
+    <div class="rule-item"><div class="rule-num">2</div><div class="rule-text"><b>Nombre del personaje:</b> El nombre debe ser realista. Se prohíben nombres de famosos, personajes ficticios o apodos ofensivos.</div></div>
+    <div class="rule-item"><div class="rule-num">3</div><div class="rule-text"><b>Prohibido el cheating/hacks:</b> El uso de modificaciones que otorguen ventaja injusta resultará en ban permanente e inapelable.</div></div>
+    <div class="rule-item"><div class="rule-num">4</div><div class="rule-text"><b>Escucha al staff:</b> Las decisiones del equipo de moderación son finales. Puedes apelar formalmente por tickets.</div></div>
+    <div class="rule-item"><div class="rule-num">5</div><div class="rule-text"><b>No metagaming:</b> Está prohibido usar información OOC (fuera de personaje) para tomar decisiones dentro del rol.</div></div>
+    <div class="rule-item"><div class="rule-num">6</div><div class="rule-text"><b>No spam ni publicidad:</b> Queda prohibido hacer publicidad de otros servidores en cualquier canal del servidor.</div></div>
+    <div class="rule-item"><div class="rule-num">7</div><div class="rule-text"><b>Edad mínima:</b> El servidor es para mayores de 14 años. Se puede solicitar verificación en cualquier momento.</div></div>
+    <div class="rule-item"><div class="rule-num">8</div><div class="rule-text"><b>Protección de datos:</b> Queda prohibido compartir información personal de otros jugadores sin su consentimiento.</div></div>
+  </div>
+  <button class="btn btn-gold btn-sm" style="margin-top:.8rem" onclick="openModal('modal-add-regla-gen')"><i class="ti ti-plus" style="font-size:11px"></i> Agregar regla</button>
+</div>
+
+<!-- ── REGLAS ROL ── -->
+<div class="page" id="page-reglas-rol">
+  <div class="page-header"><div class="page-title">Reglas de Roleplay</div><div class="page-sub">Normas específicas para el desarrollo del rol dentro del servidor</div><div class="gold-line"></div></div>
+  <div class="alert alert-info"><i class="ti ti-masks-theater" style="font-size:12px;flex-shrink:0"></i> El roleplay de calidad es la base de Jalisco RP. Estas reglas garantizan una experiencia justa y realista.</div>
+  <div id="reglas-rol-lista">
+    <div class="rule-item"><div class="rule-num">R1</div><div class="rule-text"><b>Valor a la vida:</b> Tu personaje debe actuar como si su vida valiera. No debes correr riesgos innecesarios o actuar de forma suicida.</div></div>
+    <div class="rule-item"><div class="rule-num">R2</div><div class="rule-text"><b>No RDM:</b> Está prohibido matar o atacar a otro jugador sin una justificación narrativa dentro del rol.</div></div>
+    <div class="rule-item"><div class="rule-num">R3</div><div class="rule-text"><b>No VDM:</b> Prohibido usar vehículos como arma para dañar a otros jugadores sin contexto de rol.</div></div>
+    <div class="rule-item"><div class="rule-num">R4</div><div class="rule-text"><b>Regla de la nueva vida:</b> Al morir y regresar al spawn, tu personaje no recuerda nada de lo ocurrido antes de su muerte.</div></div>
+    <div class="rule-item"><div class="rule-num">R5</div><div class="rule-text"><b>Zonas de seguridad:</b> Los hospitales y comisarías son zonas de no combate. Queda prohibido iniciar ataques en estas áreas.</div></div>
+    <div class="rule-item"><div class="rule-num">R6</div><div class="rule-text"><b>Powergaming:</b> Está prohibido realizar acciones imposibles en la vida real o forzar resultados sin dar oportunidad al otro jugador.</div></div>
+    <div class="rule-item"><div class="rule-num">R7</div><div class="rule-text"><b>Relatos de acción (/me):</b> Las acciones físicas deben describirse con el comando /me. Ej: /me saca la billetera lentamente.</div></div>
+    <div class="rule-item"><div class="rule-num">R8</div><div class="rule-text"><b>Secuestros:</b> Un secuestro debe tener mínimo 4 involucrados, notificar a la policía y respetar los tiempos de negociación.</div></div>
+  </div>
+  <button class="btn btn-gold btn-sm" style="margin-top:.8rem" onclick="openModal('modal-add-regla-rol')"><i class="ti ti-plus" style="font-size:11px"></i> Agregar regla</button>
+</div>
+
+<!-- ── CÓDIGO PENAL ── -->
+<div class="page" id="page-leyes">
+  <div class="page-header"><div class="page-title">Código Penal — Jalisco RP</div><div class="page-sub">Infracciones, sanciones y procedimientos legales</div><div class="gold-line"></div></div>
+  <div class="table-wrap"><table><thead><tr><th>Artículo</th><th>Infracción</th><th>Tipo</th><th>Multa</th><th>Prisión</th></tr></thead><tbody>
+    <tr><td><b>CP-101</b></td><td>Homicidio doloso</td><td><span class="badge badge-closed">Grave</span></td><td>$0</td><td>60 min</td></tr>
+    <tr><td><b>CP-102</b></td><td>Lesiones graves</td><td><span class="badge badge-closed">Grave</span></td><td>$5,000</td><td>30 min</td></tr>
+    <tr><td><b>CP-201</b></td><td>Exceso de velocidad</td><td><span class="badge badge-gold">Leve</span></td><td>$1,700</td><td>—</td></tr>
+    <tr><td><b>CP-202</b></td><td>Semáforo en rojo</td><td><span class="badge badge-gold">Leve</span></td><td>$1,500</td><td>—</td></tr>
+    <tr><td><b>CP-215</b></td><td>Conducir sin licencia</td><td><span class="badge badge-gold">Moderada</span></td><td>$1,500</td><td>10 min</td></tr>
+    <tr><td><b>CP-301</b></td><td>Robo a mano armada</td><td><span class="badge badge-closed">Grave</span></td><td>$3,000</td><td>40 min</td></tr>
+    <tr><td><b>CP-302</b></td><td>Robo de vehículo</td><td><span class="badge badge-closed">Grave</span></td><td>$2,500</td><td>25 min</td></tr>
+    <tr><td><b>CP-401</b></td><td>Resistencia a la autoridad</td><td><span class="badge badge-gold">Moderada</span></td><td>$2,000</td><td>15 min</td></tr>
+    <tr><td><b>CP-501</b></td><td>Tráfico de armas</td><td><span class="badge badge-closed">Grave</span></td><td>$8,000</td><td>90 min</td></tr>
+    <tr><td><b>CP-502</b></td><td>Posesión de drogas</td><td><span class="badge badge-gold">Moderada</span></td><td>$3,500</td><td>20 min</td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- ── EMITIR MULTA ── -->
+<div class="page" id="page-emitir-multa">
+  <div class="page-header"><div class="page-title">Emitir Multa</div><div class="page-sub">Panel exclusivo para oficiales activos de cualquier departamento</div><div class="gold-line"></div></div>
+  <div class="alert alert-warn"><i class="ti ti-shield" style="font-size:12px;flex-shrink:0"></i> Uso exclusivo para oficiales. Toda multa queda registrada con tu ID.</div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-writing" style="font-size:13px"></i> Nueva multa</div>
+      <div class="form-group"><label class="form-label">Tu departamento</label><select class="form-select" id="m-dept"><option>Estatal</option><option>Seguridad</option><option>Marina</option><option>Ejército</option><option>Tránsito</option><option>Municipal</option><option>Nacional</option><option>LA</option><option>DEA</option></select></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">DNI / Usuario</label><input class="form-input" id="m-dni" placeholder="usuario o DNI"></div>
+        <div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="m-nombre" placeholder="Nombre completo"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Artículo</label><select class="form-select" id="m-articulo"><option value="1700">CP-201 — Exceso velocidad ($1,700)</option><option value="1500">CP-202 — Semáforo rojo ($1,500)</option><option value="1500">CP-215 — Sin licencia ($1,500)</option><option value="2000">CP-401 — Resistencia ($2,000)</option><option value="3000">CP-301 — Robo armado ($3,000)</option><option value="3500">CP-502 — Drogas ($3,500)</option></select></div>
+      <div class="form-group"><label class="form-label">Monto ($)</label><input class="form-input" id="m-monto" type="number" placeholder="Auto-calculado"></div>
+      <div class="form-group"><label class="form-label">Descripción del incidente</label><textarea class="form-textarea" id="m-desc" placeholder="Describe lo ocurrido..."></textarea></div>
+      <button class="btn btn-gold btn-full" onclick="emitirMulta()"><i class="ti ti-file-plus" style="font-size:11px"></i> Emitir multa oficial</button>
+    </div>
+    <div class="card"><div class="card-title"><i class="ti ti-alert-triangle" style="font-size:13px"></i> Protocolo de arresto</div>
+      <div style="font-size:.75rem;color:var(--muted);line-height:1.7">1. Leer derechos al detenido<br>2. Registrar en este sistema<br>3. Trasladar a comisaría<br>4. Notificar al supervisor de turno<br>5. Documentar en reporte escrito</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── REGISTROS ── -->
+<div class="page" id="page-registros">
+  <div class="page-header"><div class="page-title">Registros Policiales</div><div class="page-sub">Consulta el historial delictivo de ciudadanos</div><div class="gold-line"></div></div>
+  <div class="card" style="margin-bottom:.9rem"><div style="display:flex;gap:.7rem"><input class="form-input" id="buscar-dni" placeholder="Buscar por usuario o nombre..." style="flex:1"><button class="btn btn-gold btn-sm" onclick="showToast('Sin antecedentes graves registrados')"><i class="ti ti-search" style="font-size:11px"></i> Buscar</button></div></div>
+  <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Ciudadano</th><th>Infracción</th><th>Oficial/Depto.</th><th>Estado</th></tr></thead><tbody>
+    <tr><td>06/12</td><td>Carlos López</td><td>CP-201</td><td>Torres / Tránsito</td><td><span class="status-pill pill-unpaid">Pendiente</span></td></tr>
+    <tr><td>05/12</td><td>Juan Martínez</td><td>CP-215</td><td>Ramírez / Municipal</td><td><span class="status-pill pill-unpaid">Pendiente</span></td></tr>
+    <tr><td>04/12</td><td>María González</td><td>CP-202</td><td>Vega / Estatal</td><td><span class="status-pill pill-paid">Pagada</span></td></tr>
+    <tr><td>01/12</td><td>Roberto Díaz</td><td>CP-301</td><td>Torres / DEA</td><td><span class="status-pill pill-active">Detenido</span></td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- ── PANEL STAFF ── -->
+<div class="page" id="page-staff-panel">
+  <div class="page-header"><div class="page-title">Panel de Administración</div><div class="page-sub">Herramientas exclusivas del equipo Staff</div><div class="gold-line"></div></div>
+  <div class="alert alert-danger"><i class="ti ti-shield-check" style="font-size:12px;flex-shrink:0"></i> Área restringida. Las acciones quedan registradas en el log del servidor.</div>
+  <div class="tabs"><div class="tab active" onclick="switchTab('staff','buscar',this)">Buscar Jugador</div><div class="tab" onclick="switchTab('staff','sanciones',this)">Sanciones</div><div class="tab" onclick="switchTab('staff','bans',this)">Bans</div><div class="tab" onclick="switchTab('staff','logs',this)">Logs</div></div>
+
+  <div class="tab-content active" id="staff-buscar">
+    <div class="card" style="margin-bottom:.9rem">
+      <div class="card-title"><i class="ti ti-search" style="font-size:13px"></i> Buscar ciudadano</div>
+      <div style="display:flex;gap:.7rem;margin-bottom:.9rem"><input class="form-input" id="staff-search" placeholder="Buscar por nombre o usuario..." style="flex:1"><button class="btn btn-gold btn-sm" onclick="staffSearch()"><i class="ti ti-search" style="font-size:11px"></i> Buscar</button></div>
+      <div id="staff-result" style="display:none">
+        <div style="background:rgba(10,10,15,.5);border:1px solid var(--border);border-radius:8px;padding:.9rem;margin-bottom:.8rem">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.7rem">
+            <div><div style="font-size:.88rem;font-weight:500;color:var(--text)">Carlos López Mendoza</div><div style="font-size:.7rem;color:var(--muted)">Usuario: carloslopez · Municipal</div></div>
+            <span class="status-pill pill-active">En línea</span>
+          </div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <button class="btn btn-warn btn-sm" onclick="openModal('modal-warn')"><i class="ti ti-alert-triangle" style="font-size:11px"></i> Advertir</button>
+            <button class="btn btn-warn btn-sm" onclick="openModal('modal-mute')"><i class="ti ti-microphone-off" style="font-size:11px"></i> Mutear</button>
+            <button class="btn btn-danger btn-sm" onclick="openModal('modal-kick')"><i class="ti ti-door-exit" style="font-size:11px"></i> Kickear</button>
+            <button class="btn btn-danger btn-sm" onclick="openModal('modal-ban')"><i class="ti ti-ban" style="font-size:11px"></i> Banear</button>
+            <button class="btn btn-gold btn-sm" onclick="openModal('modal-rol')"><i class="ti ti-tag" style="font-size:11px"></i> Asignar rol</button>
+            <button class="btn btn-outline btn-sm" onclick="openModal('modal-dinero')"><i class="ti ti-coins" style="font-size:11px"></i> Editar saldo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card"><div class="card-title"><i class="ti ti-users" style="font-size:13px"></i> Cuentas registradas</div><div class="stat-num" id="stat-cuentas">0</div><div class="stat-label">Jugadores registrados</div></div>
+      <div class="card"><div class="card-title"><i class="ti ti-ban" style="font-size:13px"></i> Bans activos</div><div class="stat-num" style="color:#f87171">3</div><div class="stat-label">Cuentas suspendidas</div></div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="staff-sanciones">
+    <div class="card" style="margin-bottom:.9rem">
+      <div class="card-title"><i class="ti ti-plus" style="font-size:13px"></i> Nueva sanción</div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Jugador (usuario)</label><input class="form-input" id="san-jugador" placeholder="nombre_usuario"></div>
+        <div class="form-group"><label class="form-label">Tipo de sanción</label><select class="form-select" id="san-tipo"><option>Advertencia verbal</option><option>Advertencia formal</option><option>Mute temporal</option><option>Kick</option><option>Ban temporal</option><option>Ban permanente</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Duración</label><input class="form-input" id="san-dur" placeholder="Ej. 24h / permanente"></div>
+        <div class="form-group"><label class="form-label">Staff responsable</label><input class="form-input" id="san-staff" placeholder="Tu nombre"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Motivo</label><textarea class="form-textarea" id="san-motivo" placeholder="Describe la infracción..."></textarea></div>
+      <button class="btn btn-danger" onclick="aplicarSancion()"><i class="ti ti-gavel" style="font-size:11px"></i> Aplicar sanción</button>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Jugador</th><th>Tipo</th><th>Staff</th><th>Estado</th></tr></thead><tbody id="sanciones-lista">
+      <tr><td>06/12</td><td>Pedro R.</td><td>Ban temporal</td><td>Admin_Vega</td><td><span class="status-pill pill-active">Activo</span></td></tr>
+      <tr><td>05/12</td><td>Luis M.</td><td>Advertencia</td><td>Mod_Torres</td><td><span class="status-pill pill-closed">Cumplida</span></td></tr>
+    </tbody></table></div>
+  </div>
+
+  <div class="tab-content" id="staff-bans">
+    <div class="ban-card"><div><div style="font-size:.8rem;color:#fca5a5;font-weight:500">Pedro Ramírez</div><div style="font-size:.7rem;color:var(--muted)">Hacks · Ban 7 días · Admin_Vega · Expira 13/12</div></div><div style="display:flex;gap:.4rem"><button class="btn btn-outline btn-sm" onclick="showToast('Ban revocado')">Revocar</button><button class="btn btn-danger btn-sm" onclick="showToast('Ban extendido a permanente')">Permanente</button></div></div>
+    <div class="ban-card"><div><div style="font-size:.8rem;color:#fca5a5;font-weight:500">Fantasma_XD</div><div style="font-size:.7rem;color:var(--muted)">Metagaming reincidente · Ban permanente · Fundador</div></div><div><button class="btn btn-outline btn-sm" onclick="showToast('Ban permanente e inapelable')">Ver detalles</button></div></div>
+    <button class="btn btn-danger btn-sm" style="margin-top:.8rem" onclick="openModal('modal-ban')"><i class="ti ti-plus" style="font-size:11px"></i> Nuevo ban</button>
+  </div>
+
+  <div class="tab-content" id="staff-logs">
+    <div class="card"><div class="card-title"><i class="ti ti-list" style="font-size:13px"></i> Log de acciones</div>
+      <div style="font-family:monospace;font-size:.7rem;color:var(--muted);line-height:1.9;background:rgba(10,10,15,.6);padding:.8rem;border-radius:6px;border:1px solid var(--border)" id="staff-log-content">
+        <div><span style="color:var(--gold)">[06/12 11:42]</span> Admin_Vega → BAN a Pedro Ramírez (7 días)</div>
+        <div><span style="color:var(--gold)">[06/12 10:15]</span> Mod_Torres → WARN a Luis M.</div>
+        <div><span style="color:var(--gold)">[05/12 18:30]</span> Admin_Vega → ROL asignado: Municipal</div>
+        <div><span style="color:var(--gold)">[04/12 22:11]</span> Fundador → BAN PERM a Fantasma_XD</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ROLES ── -->
+<div class="page" id="page-roles">
+  <div class="page-header"><div class="page-title">Roles del Servidor</div><div class="page-sub">Roles que el staff puede asignar a los ciudadanos</div><div class="gold-line"></div></div>
+  <div class="tabs"><div class="tab active" onclick="switchTab('roles','ver',this)">Ver roles</div><div class="tab" onclick="switchTab('roles','asignar',this)">Asignar rol</div><div class="tab" onclick="switchTab('roles','crear',this)">Crear rol</div></div>
+  <div class="tab-content active" id="roles-ver">
+    <div class="card" style="margin-bottom:.9rem"><div class="card-title"><i class="ti ti-crown" style="font-size:13px"></i> Roles Staff</div><div style="margin-top:.3rem"><span class="rol-tag" style="background:rgba(200,150,42,.15);color:var(--gold-l);border:1px solid var(--border)">👑 Fundador</span><span class="rol-tag" style="background:rgba(200,150,42,.1);color:#fcd34d;border:1px solid rgba(200,150,42,.2)">⭐ Co-Fundador</span><span class="rol-tag" style="background:rgba(139,92,246,.12);color:#c4b5fd;border:1px solid rgba(139,92,246,.25)">🛡️ Administrador</span><span class="rol-tag" style="background:rgba(59,130,246,.12);color:#93c5fd;border:1px solid rgba(59,130,246,.25)">🔧 Moderador</span><span class="rol-tag" style="background:rgba(20,83,45,.2);color:#86efac;border:1px solid rgba(74,222,128,.2)">🌱 Helper</span></div></div>
+    <div class="card" style="margin-bottom:.9rem"><div class="card-title"><i class="ti ti-shield-half" style="font-size:13px"></i> Roles Policiales</div><div style="margin-top:.3rem"><span class="rol-tag" style="background:rgba(29,78,216,.15);color:#93c5fd;border:1px solid rgba(59,130,246,.25)">🏛️ Estatal</span><span class="rol-tag" style="background:rgba(29,78,216,.12);color:#93c5fd;border:1px solid rgba(59,130,246,.2)">🔒 Seguridad</span><span class="rol-tag" style="background:rgba(29,78,216,.12);color:#93c5fd;border:1px solid rgba(59,130,246,.2)">⚓ Marina</span><span class="rol-tag" style="background:rgba(60,60,80,.3);color:#d1d5db;border:1px solid rgba(150,150,180,.2)">🪖 Ejército</span><span class="rol-tag" style="background:rgba(29,78,216,.12);color:#93c5fd;border:1px solid rgba(59,130,246,.2)">🚦 Tránsito</span><span class="rol-tag" style="background:rgba(29,78,216,.1);color:#93c5fd;border:1px solid rgba(59,130,246,.15)">🏙️ Municipal</span><span class="rol-tag" style="background:rgba(29,78,216,.1);color:#93c5fd;border:1px solid rgba(59,130,246,.15)">🇲🇽 Nacional</span><span class="rol-tag" style="background:rgba(29,78,216,.1);color:#93c5fd;border:1px solid rgba(59,130,246,.15)">⚖️ LA</span><span class="rol-tag" style="background:rgba(139,26,26,.2);color:#fca5a5;border:1px solid rgba(200,50,50,.2)">💊 DEA</span></div></div>
+    <div class="card" style="margin-bottom:.9rem"><div class="card-title"><i class="ti ti-users" style="font-size:13px"></i> Roles Ciudadanos</div><div style="margin-top:.3rem"><span class="rol-tag" style="background:rgba(74,222,128,.08);color:#86efac;border:1px solid rgba(74,222,128,.2)">🆕 Nuevo</span><span class="rol-tag" style="background:rgba(74,222,128,.1);color:#86efac;border:1px solid rgba(74,222,128,.2)">👤 Ciudadano</span><span class="rol-tag" style="background:rgba(139,26,26,.12);color:#fca5a5;border:1px solid rgba(200,50,50,.2)">💀 Criminal</span><span class="rol-tag" style="background:rgba(20,83,45,.15);color:#86efac;border:1px solid rgba(74,222,128,.2)">🏥 EMS</span><span class="rol-tag" style="background:rgba(139,26,26,.15);color:#fcd34d;border:1px solid rgba(200,50,50,.2)">🚒 Bombero</span><span class="rol-tag" style="background:rgba(120,80,0,.2);color:#fcd34d;border:1px solid rgba(251,191,36,.2)">🔧 Mecánico</span><span class="rol-tag" style="background:rgba(120,80,0,.15);color:#fcd34d;border:1px solid rgba(251,191,36,.2)">🚕 Taxista</span><span class="rol-tag" style="background:rgba(100,100,100,.15);color:var(--muted);border:1px solid rgba(150,150,150,.2)">🚫 Sancionado</span><span class="rol-tag" style="background:rgba(139,26,26,.25);color:#fca5a5;border:1px solid rgba(200,50,50,.3)">⛔ Baneado</span></div></div>
+    <div class="card" id="roles-creados-card" style="display:none"><div class="card-title"><i class="ti ti-sparkles" style="font-size:13px"></i> Roles personalizados</div><div id="roles-creados" style="margin-top:.3rem"></div></div>
+  </div>
+  <div class="tab-content" id="roles-asignar">
+    <div class="card"><div class="card-title"><i class="ti ti-tag" style="font-size:13px"></i> Asignar rol a ciudadano</div>
+      <div class="form-row"><div class="form-group"><label class="form-label">Usuario</label><input class="form-input" id="ar-dni" placeholder="nombre_usuario"></div><div class="form-group"><label class="form-label">Nombre en el servidor</label><input class="form-input" id="ar-nombre" placeholder="Nombre completo"></div></div>
+      <div class="form-group"><label class="form-label">Rol a asignar</label><select class="form-select" id="ar-rol"><optgroup label="Staff"><option>👑 Fundador</option><option>⭐ Co-Fundador</option><option>🛡️ Administrador</option><option>🔧 Moderador</option><option>🌱 Helper</option></optgroup><optgroup label="Policial"><option>🏛️ Estatal</option><option>⚓ Marina</option><option>🪖 Ejército</option><option>🚦 Tránsito</option><option>🏙️ Municipal</option><option>🇲🇽 Nacional</option><option>⚖️ LA</option><option>💊 DEA</option></optgroup><optgroup label="Ciudadano"><option>👤 Ciudadano</option><option>💀 Criminal</option><option>🏥 EMS</option><option>🚒 Bombero</option><option>🚫 Sancionado</option><option>⛔ Baneado</option></optgroup></select></div>
+      <div class="form-group"><label class="form-label">Motivo / Nota</label><input class="form-input" id="ar-motivo" placeholder="Ej. Aprobado en entrevista"></div>
+      <button class="btn btn-gold" onclick="asignarRol()"><i class="ti ti-check" style="font-size:11px"></i> Asignar rol</button>
+    </div>
+  </div>
+  <div class="tab-content" id="roles-crear">
+    <div class="card"><div class="card-title"><i class="ti ti-plus" style="font-size:13px"></i> Crear rol personalizado</div>
+      <div class="form-row"><div class="form-group"><label class="form-label">Nombre del rol</label><input class="form-input" id="nuevo-rol-nombre" placeholder="Ej. Reportero" oninput="updateRolPreview()"></div><div class="form-group"><label class="form-label">Emoji</label><input class="form-input" id="nuevo-rol-emoji" placeholder="📰" oninput="updateRolPreview()"></div></div>
+      <div class="form-row"><div class="form-group"><label class="form-label">Color fondo (hex)</label><input class="form-input" id="nuevo-rol-bg" placeholder="#1a2a1a"></div><div class="form-group"><label class="form-label">Color texto (hex)</label><input class="form-input" id="nuevo-rol-color" placeholder="#86efac"></div></div>
+      <div style="display:flex;align-items:center;gap:.8rem;margin-bottom:.9rem"><span style="font-size:.72rem;color:var(--muted)">Vista previa:</span><span class="rol-tag" id="rol-preview" style="background:rgba(26,42,26,.5);color:#86efac;border:1px solid rgba(74,222,128,.2)">📰 Reportero</span></div>
+      <button class="btn btn-gold" onclick="crearRol()"><i class="ti ti-sparkles" style="font-size:11px"></i> Crear rol</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── EQUIPO STAFF ── -->
+<div class="page" id="page-miembros-staff">
+  <div class="page-header"><div class="page-title">Equipo Staff</div><div class="page-sub">Fundadores, administradores y moderadores de Jalisco Roleplay</div><div class="gold-line"></div></div>
+  <div class="grid3" id="staff-grid">
+    <div class="member-card" data-id="0"><div class="member-avatar" style="background:rgba(200,150,42,.15);color:var(--gold-l)">👑</div><div class="member-name" id="sm-name-0">Tu Nombre</div><div class="member-role" id="sm-role-0">Fundador</div><span class="badge badge-gold">Fundador</span><div style="margin-top:.6rem;display:flex;gap:.4rem;justify-content:center"><button class="btn btn-outline btn-sm" onclick="editStaff(0)"><i class="ti ti-edit" style="font-size:11px"></i></button><button class="btn btn-danger btn-sm" onclick="removeStaff(0)"><i class="ti ti-trash" style="font-size:11px"></i></button></div></div>
+    <div class="member-card" data-id="1"><div class="member-avatar" style="background:rgba(251,191,36,.12);color:#fcd34d">⭐</div><div class="member-name" id="sm-name-1">Co-Fundador 1</div><div class="member-role" id="sm-role-1">Co-Fundador</div><span class="badge badge-gold">Co-Fundador</span><div style="margin-top:.6rem;display:flex;gap:.4rem;justify-content:center"><button class="btn btn-outline btn-sm" onclick="editStaff(1)"><i class="ti ti-edit" style="font-size:11px"></i></button><button class="btn btn-danger btn-sm" onclick="removeStaff(1)"><i class="ti ti-trash" style="font-size:11px"></i></button></div></div>
+    <div class="member-card" data-id="2"><div class="member-avatar" style="background:rgba(139,92,246,.12);color:#c4b5fd">🛡️</div><div class="member-name" id="sm-name-2">Administrador 1</div><div class="member-role" id="sm-role-2">Administrador</div><span class="badge badge-purple">Admin</span><div style="margin-top:.6rem;display:flex;gap:.4rem;justify-content:center"><button class="btn btn-outline btn-sm" onclick="editStaff(2)"><i class="ti ti-edit" style="font-size:11px"></i></button><button class="btn btn-danger btn-sm" onclick="removeStaff(2)"><i class="ti ti-trash" style="font-size:11px"></i></button></div></div>
+  </div>
+  <button class="btn btn-gold btn-sm" style="margin-top:.8rem" onclick="openModal('modal-add-staff')"><i class="ti ti-plus" style="font-size:11px"></i> Agregar miembro al staff</button>
+</div>
+
+<!-- ── REDES SOCIALES ── -->
+<div class="page" id="page-redes">
+  <div class="page-header"><div class="page-title">Redes Sociales</div><div class="page-sub">Síguenos y únete a la comunidad de Jalisco Roleplay</div><div class="gold-line"></div></div>
+  <div class="grid2" id="redes-grid">
+    <div class="social-card"><div class="social-icon" style="background:rgba(88,101,242,.15);color:#818cf8">💬</div><div style="flex:1"><div class="social-name">Discord</div><a href="https://discord.gg/tvFb5S3V" target="_blank" class="social-link" id="red-discord-link">discord.gg/tvFb5S3V</a></div><button class="btn btn-outline btn-sm" onclick="editRed('discord','Discord','discord.gg/tvFb5S3V')"><i class="ti ti-edit" style="font-size:11px"></i></button></div>
+    <div class="social-card"><div class="social-icon" style="background:rgba(254,44,85,.1);color:#fe2c55">🎵</div><div style="flex:1"><div class="social-name">TikTok</div><a href="#" class="social-link" id="red-tiktok-link">@jaliscoRP</a></div><button class="btn btn-outline btn-sm" onclick="editRed('tiktok','TikTok','@jaliscoRP')"><i class="ti ti-edit" style="font-size:11px"></i></button></div>
+    <div class="social-card"><div class="social-icon" style="background:rgba(225,48,108,.1);color:#e1306c">📷</div><div style="flex:1"><div class="social-name">Instagram</div><a href="#" class="social-link" id="red-instagram-link">@jalisco.roleplay</a></div><button class="btn btn-outline btn-sm" onclick="editRed('instagram','Instagram','@jalisco.roleplay')"><i class="ti ti-edit" style="font-size:11px"></i></button></div>
+    <div class="social-card"><div class="social-icon" style="background:rgba(255,0,0,.1);color:#ff0000">▶️</div><div style="flex:1"><div class="social-name">YouTube</div><a href="#" class="social-link" id="red-youtube-link">JaliscoRoleplay Oficial</a></div><button class="btn btn-outline btn-sm" onclick="editRed('youtube','YouTube','JaliscoRoleplay')"><i class="ti ti-edit" style="font-size:11px"></i></button></div>
+    <div class="social-card"><div class="social-icon" style="background:rgba(29,161,242,.1);color:#1da1f2">🐦</div><div style="flex:1"><div class="social-name">Twitter / X</div><a href="#" class="social-link" id="red-twitter-link">@JaliscoRP</a></div><button class="btn btn-outline btn-sm" onclick="editRed('twitter','Twitter','@JaliscoRP')"><i class="ti ti-edit" style="font-size:11px"></i></button></div>
+    <div class="social-card"><div class="social-icon" style="background:rgba(24,119,242,.1);color:#1877f2">👥</div><div style="flex:1"><div class="social-name">Facebook</div><a href="#" class="social-link" id="red-facebook-link">Jalisco Roleplay Oficial</a></div><button class="btn btn-outline btn-sm" onclick="editRed('facebook','Facebook','Jalisco Roleplay')"><i class="ti ti-edit" style="font-size:11px"></i></button></div>
+  </div>
+  <button class="btn btn-gold btn-sm" style="margin-top:.5rem" onclick="openModal('modal-add-red')"><i class="ti ti-plus" style="font-size:11px"></i> Agregar red social</button>
+</div>
+
+<!-- ── NOTICIAS ── -->
+<div class="page" id="page-noticias">
+  <div class="page-header"><div class="page-title">Noticias</div><div class="page-sub">Actualizaciones y anuncios oficiales de Jalisco Roleplay</div><div class="gold-line"></div></div>
+  <div id="noticias-lista">
+    <div class="card" style="margin-bottom:.8rem"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="card-title" style="font-size:.82rem">Nueva actualización de economía — v2.4</div><div style="font-size:.68rem;color:var(--muted)">06/12/2024 · Staff</div></div><span class="badge badge-open">Nuevo</span></div><div style="font-size:.75rem;color:var(--muted);margin-top:.6rem;line-height:1.45">Se ajustó el sistema económico. Salarios balanceados y nuevas opciones de empleo freelance.</div></div>
+    <div class="card" style="margin-bottom:.8rem"><div><div class="card-title" style="font-size:.82rem">Reclutamiento abierto — Policía y EMS</div><div style="font-size:.68rem;color:var(--muted)">01/12/2024 · RRHH</div></div><div style="font-size:.75rem;color:var(--muted);margin-top:.6rem;line-height:1.45">Abrimos plazas para oficiales y paramédicos. Requisito: 5h de juego, sin antecedentes graves en 30 días.</div></div>
+  </div>
+  <button class="btn btn-gold btn-sm" style="margin-top:.5rem" onclick="openModal('modal-add-noticia')"><i class="ti ti-plus" style="font-size:11px"></i> Publicar noticia</button>
+</div>
+
+</div><!-- end main -->
+</div><!-- end body-wrap -->
+
+<!-- EDITOR BTN -->
+<button class="editor-btn" onclick="toggleEditor()">
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+  Editor
+</button>
+
+<!-- EDITOR PANEL -->
+<div class="editor-panel" id="editorPanel">
+  <div class="ep-head"><span class="ep-title">✦ Editor del Portal</span><button class="ep-close" onclick="toggleEditor()">✕</button></div>
+  <div class="ep-section">
+    <div class="ep-section-title">Identidad del servidor</div>
+    <div class="ep-field"><label class="ep-label">Nombre del servidor</label><input class="ep-input" id="ep-servername" value="Jalisco Roleplay" oninput="updateServerName(this.value)"></div>
+    <div class="ep-field"><label class="ep-label">Subtítulo login</label><input class="ep-input" id="ep-serversub" value="Servidor de Roleplay · Est. 2024" oninput="document.getElementById('auth-server-sub').textContent=this.value"></div>
+  </div>
+  <div class="ep-section">
+    <div class="ep-section-title">Colores</div>
+    <div class="ep-field"><label class="ep-label">Dorado (acento)</label><div class="ep-color-row"><div class="ep-swatch"><input type="color" value="#C8962A" oninput="setVar('--gold',this.value);setVar('--gold-l',lightenHex(this.value,28));setVar('--gold-d',darkenHex(this.value,30))"></div><span class="ep-label" style="margin:0">Acento principal</span></div></div>
+    <div class="ep-field"><label class="ep-label">Fondo oscuro</label><div class="ep-color-row"><div class="ep-swatch"><input type="color" value="#0A0A0F" oninput="setVar('--dark',this.value);setVar('--dark2',lightenHex(this.value,5));setVar('--dark3',lightenHex(this.value,10));setVar('--dark4',lightenHex(this.value,15))"></div><span class="ep-label" style="margin:0">Fondo general</span></div></div>
+    <div class="ep-field"><label class="ep-label">Texto principal</label><div class="ep-color-row"><div class="ep-swatch"><input type="color" value="#E8E0D0" oninput="setVar('--text',this.value)"></div><span class="ep-label" style="margin:0">Color de texto</span></div></div>
+  </div>
+  <div class="ep-section">
+    <div class="ep-section-title">Exportar</div>
+    <p style="font-size:.69rem;color:var(--muted);margin-bottom:.7rem;line-height:1.4">Descarga el archivo HTML completo con todos los cambios.</p>
+    <button class="ep-export" onclick="exportHTML()">⬇ Descargar HTML</button>
+  </div>
+</div>
+
+</div><!-- end portal-screen -->
+
+<!-- ═══════════ MODALES ═══════════ -->
+<div class="modal-overlay" id="modal-dni"><div class="modal"><button class="modal-close" onclick="closeModal('modal-dni')">✕</button><div class="modal-title">Editar DNI</div><div class="form-group"><label class="form-label">Nombre completo</label><input class="form-input" id="edit-dni-nombre"></div><div class="form-group"><label class="form-label">Fecha de nacimiento</label><input class="form-input" id="edit-dni-fecha" type="date"></div><button class="btn btn-gold btn-full" onclick="guardarDNI()">Guardar cambios</button></div></div>
+
+<div class="modal-overlay" id="modal-faccion"><div class="modal"><button class="modal-close" onclick="closeModal('modal-faccion')">✕</button><div class="modal-title">Solicitud de ingreso</div><div class="form-group"><label class="form-label">Facción</label><input class="form-input" id="modal-faccion-name" readonly style="opacity:.7"></div><div class="form-group"><label class="form-label">¿Por qué quieres unirte?</label><textarea class="form-textarea" id="modal-razon" placeholder="Tu motivación..."></textarea></div><div class="form-group"><label class="form-label">Horas de juego</label><input class="form-input" id="modal-horas" type="number" placeholder="0"></div><button class="btn btn-gold btn-full" onclick="confirmarSolicitud()"><i class="ti ti-send" style="font-size:11px"></i> Enviar solicitud</button></div></div>
+
+<div class="modal-overlay" id="modal-warn"><div class="modal"><button class="modal-close" onclick="closeModal('modal-warn')">✕</button><div class="modal-title">Advertir jugador</div><div class="form-group"><label class="form-label">Motivo</label><textarea class="form-textarea" placeholder="Motivo de la advertencia..."></textarea></div><button class="btn btn-warn btn-full" onclick="closeModal('modal-warn');showToast('Advertencia enviada al jugador')">Enviar advertencia</button></div></div>
+
+<div class="modal-overlay" id="modal-mute"><div class="modal"><button class="modal-close" onclick="closeModal('modal-mute')">✕</button><div class="modal-title">Mutear jugador</div><div class="form-group"><label class="form-label">Duración</label><select class="form-select"><option>15 min</option><option>1 hora</option><option>6 horas</option><option>24 horas</option><option>Permanente</option></select></div><div class="form-group"><label class="form-label">Motivo</label><textarea class="form-textarea" placeholder="Motivo..."></textarea></div><button class="btn btn-warn btn-full" onclick="closeModal('modal-mute');showToast('Jugador muteado correctamente')">Mutear</button></div></div>
+
+<div class="modal-overlay" id="modal-kick"><div class="modal"><button class="modal-close" onclick="closeModal('modal-kick')">✕</button><div class="modal-title">Kickear jugador</div><div class="form-group"><label class="form-label">Motivo (visible para el jugador)</label><textarea class="form-textarea" placeholder="Motivo del kick..."></textarea></div><button class="btn btn-danger btn-full" onclick="closeModal('modal-kick');showToast('Jugador kickeado del servidor')">Kickear</button></div></div>
+
+<div class="modal-overlay" id="modal-ban"><div class="modal"><button class="modal-close" onclick="closeModal('modal-ban')">✕</button><div class="modal-title">Banear jugador</div><div class="form-group"><label class="form-label">Usuario o nombre</label><input class="form-input" id="ban-target" placeholder="nombre_usuario"></div><div class="form-group"><label class="form-label">Duración</label><select class="form-select" id="ban-dur"><option>1 día</option><option>3 días</option><option>7 días</option><option>30 días</option><option>Permanente</option></select></div><div class="form-group"><label class="form-label">Motivo</label><textarea class="form-textarea" id="ban-motivo" placeholder="Motivo del ban..."></textarea></div><button class="btn btn-danger btn-full" onclick="aplicarBan()">Confirmar ban</button></div></div>
+
+<div class="modal-overlay" id="modal-rol"><div class="modal"><button class="modal-close" onclick="closeModal('modal-rol')">✕</button><div class="modal-title">Asignar rol rápido</div><div class="form-group"><label class="form-label">Rol</label><select class="form-select" id="quick-rol"><option>👤 Ciudadano</option><option>🏛️ Estatal</option><option>🚦 Tránsito</option><option>🏙️ Municipal</option><option>💊 DEA</option><option>🛡️ Administrador</option><option>🚫 Sancionado</option></select></div><button class="btn btn-gold btn-full" onclick="closeModal('modal-rol');showToast('Rol asignado correctamente')">Asignar</button></div></div>
+
+<div class="modal-overlay" id="modal-dinero"><div class="modal"><button class="modal-close" onclick="closeModal('modal-dinero')">✕</button><div class="modal-title">Editar saldo del jugador</div><div class="form-group"><label class="form-label">Acción</label><select class="form-select" id="d-accion"><option>Agregar dinero</option><option>Quitar dinero</option><option>Establecer saldo</option></select></div><div class="form-group"><label class="form-label">Monto ($)</label><input class="form-input" id="d-monto" type="number" placeholder="0"></div><div class="form-group"><label class="form-label">Motivo</label><input class="form-input" placeholder="Ej. Compensación por error"></div><button class="btn btn-gold btn-full" onclick="closeModal('modal-dinero');showToast('Saldo modificado y registrado en log')">Aplicar</button></div></div>
+
+<div class="modal-overlay" id="modal-add-staff"><div class="modal"><button class="modal-close" onclick="closeModal('modal-add-staff')">✕</button><div class="modal-title">Agregar miembro al Staff</div><div class="form-group"><label class="form-label">Nombre en el servidor</label><input class="form-input" id="ns-nombre" placeholder="Nombre del miembro"></div><div class="form-group"><label class="form-label">Cargo</label><select class="form-select" id="ns-cargo"><option>Fundador</option><option>Co-Fundador</option><option>Administrador</option><option>Moderador</option><option>Helper</option><option>Diseñador</option></select></div><div class="form-group"><label class="form-label">Emoji de avatar</label><input class="form-input" id="ns-emoji" placeholder="Ej. 🛡️" value="🛡️"></div><button class="btn btn-gold btn-full" onclick="addStaff()"><i class="ti ti-plus" style="font-size:11px"></i> Agregar</button></div></div>
+
+<div class="modal-overlay" id="modal-edit-staff"><div class="modal"><button class="modal-close" onclick="closeModal('modal-edit-staff')">✕</button><div class="modal-title">Editar miembro</div><div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="es-nombre"></div><div class="form-group"><label class="form-label">Cargo</label><input class="form-input" id="es-cargo"></div><input type="hidden" id="es-id"><button class="btn btn-gold btn-full" onclick="saveStaff()">Guardar cambios</button></div></div>
+
+<div class="modal-overlay" id="modal-add-red"><div class="modal"><button class="modal-close" onclick="closeModal('modal-add-red')">✕</button><div class="modal-title">Agregar red social</div><div class="form-group"><label class="form-label">Nombre (ej. Twitter)</label><input class="form-input" id="nr-nombre" placeholder="Nombre de la red"></div><div class="form-group"><label class="form-label">URL o usuario</label><input class="form-input" id="nr-url" placeholder="https://... o @usuario"></div><div class="form-group"><label class="form-label">Emoji</label><input class="form-input" id="nr-emoji" placeholder="🌐" value="🌐"></div><button class="btn btn-gold btn-full" onclick="addRed()"><i class="ti ti-plus" style="font-size:11px"></i> Agregar</button></div></div>
+
+<div class="modal-overlay" id="modal-edit-red"><div class="modal"><button class="modal-close" onclick="closeModal('modal-edit-red')">✕</button><div class="modal-title">Editar red social</div><div class="form-group"><label class="form-label">Nombre de la red</label><input class="form-input" id="er-nombre" placeholder="Nombre"></div><div class="form-group"><label class="form-label">URL o usuario</label><input class="form-input" id="er-url" placeholder="URL o @usuario"></div><input type="hidden" id="er-id"><button class="btn btn-gold btn-full" onclick="saveRed()">Guardar</button></div></div>
+
+<div class="modal-overlay" id="modal-add-regla-gen"><div class="modal"><button class="modal-close" onclick="closeModal('modal-add-regla-gen')">✕</button><div class="modal-title">Agregar regla general</div><div class="form-group"><label class="form-label">Título</label><input class="form-input" id="rg-titulo" placeholder="Ej. Respeto entre jugadores"></div><div class="form-group"><label class="form-label">Descripción</label><textarea class="form-textarea" id="rg-desc" placeholder="Explica la regla en detalle..."></textarea></div><button class="btn btn-gold btn-full" onclick="addReglaGen()"><i class="ti ti-plus" style="font-size:11px"></i> Agregar regla</button></div></div>
+
+<div class="modal-overlay" id="modal-add-regla-rol"><div class="modal"><button class="modal-close" onclick="closeModal('modal-add-regla-rol')">✕</button><div class="modal-title">Agregar regla de roleplay</div><div class="form-group"><label class="form-label">Código (ej. R9)</label><input class="form-input" id="rr-codigo" placeholder="R9"></div><div class="form-group"><label class="form-label">Título</label><input class="form-input" id="rr-titulo" placeholder="Ej. Uso del /me"></div><div class="form-group"><label class="form-label">Descripción</label><textarea class="form-textarea" id="rr-desc" placeholder="Detalla la regla..."></textarea></div><button class="btn btn-gold btn-full" onclick="addReglaRol()"><i class="ti ti-plus" style="font-size:11px"></i> Agregar regla</button></div></div>
+
+<div class="modal-overlay" id="modal-add-noticia"><div class="modal"><button class="modal-close" onclick="closeModal('modal-add-noticia')">✕</button><div class="modal-title">Publicar noticia</div><div class="form-group"><label class="form-label">Título</label><input class="form-input" id="nn-titulo" placeholder="Título de la noticia"></div><div class="form-group"><label class="form-label">Contenido</label><textarea class="form-textarea" id="nn-contenido" placeholder="Escribe el contenido..."></textarea></div><button class="btn btn-gold btn-full" onclick="addNoticia()"><i class="ti ti-send" style="font-size:11px"></i> Publicar</button></div></div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════════ JAVASCRIPT COMPLETO ═══════════════════ -->
+<script>
+// ── STORAGE HELPERS ──
+var DB_KEY = 'jrp_users';
+var SESSION_KEY = 'jrp_session';
+
+function getUsers() {
+  try { return JSON.parse(localStorage.getItem(DB_KEY) || '{}'); } catch { return {}; }
+}
+function saveUsers(u) { localStorage.setItem(DB_KEY, JSON.stringify(u)); }
+function getSession() {
+  try { return JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); } catch { return null; }
+}
+function setSession(u) { sessionStorage.setItem(SESSION_KEY, JSON.stringify(u)); }
+function clearSession() { sessionStorage.removeItem(SESSION_KEY); }
+
+// Generate unique DNI
+function genDNI() {
+  return 'JRP-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random()*90000+10000));
+}
+
+// ── AUTH ──
+function switchAuthTab(tab, el) {
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('form-' + tab).classList.add('active');
+  hideAuthErrors();
+}
+
+function hideAuthErrors() {
+  ['login-error','register-error','register-success'].forEach(id => {
+    var el = document.getElementById(id);
+    if (el) { el.style.display = 'none'; el.textContent = ''; }
+  });
+}
+
+function showAuthError(id, msg) {
+  var el = document.getElementById(id);
+  el.textContent = msg; el.style.display = 'block';
+}
+
+function doLogin() {
+  hideAuthErrors();
+  var user = document.getElementById('l-user').value.trim().toLowerCase();
+  var pass = document.getElementById('l-pass').value;
+  if (!user || !pass) { showAuthError('login-error', 'Completa todos los campos.'); return; }
+  var users = getUsers();
+  if (!users[user]) { showAuthError('login-error', 'Usuario no encontrado. ¿Ya tienes cuenta?'); return; }
+  if (users[user].password !== btoa(pass)) { showAuthError('login-error', 'Contraseña incorrecta.'); return; }
+  setSession(users[user]);
+  loadPortal(users[user]);
+}
+
+function doRegister() {
+  hideAuthErrors();
+  var nombre = document.getElementById('r-nombre').value.trim();
+  var apellido = document.getElementById('r-apellido').value.trim();
+  var user = document.getElementById('r-user').value.trim().toLowerCase();
+  var email = document.getElementById('r-email').value.trim();
+  var pass = document.getElementById('r-pass').value;
+  var pass2 = document.getElementById('r-pass2').value;
+  var fecha = document.getElementById('r-fecha').value;
+
+  if (!nombre || !apellido || !user || !email || !pass || !pass2) {
+    showAuthError('register-error', 'Completa todos los campos.'); return;
+  }
+  if (pass !== pass2) { showAuthError('register-error', 'Las contraseñas no coinciden.'); return; }
+  if (pass.length < 6) { showAuthError('register-error', 'La contraseña debe tener al menos 6 caracteres.'); return; }
+  if (!/^[a-z0-9_]{3,20}$/.test(user)) {
+    showAuthError('register-error', 'El usuario solo puede tener letras, números y _ (3-20 chars).'); return;
+  }
+
+  var users = getUsers();
+  if (users[user]) { showAuthError('register-error', 'Ese nombre de usuario ya está en uso.'); return; }
+
+  // Check email not duplicated
+  for (var u in users) {
+    if (users[u].email === email) { showAuthError('register-error', 'Ese correo ya está registrado.'); return; }
+  }
+
+  var newUser = {
+    username: user,
+    nombre: nombre + ' ' + apellido,
+    email: email,
+    password: btoa(pass),
+    fecha: fecha,
+    dni: genDNI(),
+    balance: 5000,
+    faccion: 'Civil',
+    createdAt: new Date().toLocaleDateString('es-MX'),
+    transactions: [{ type: 'in', desc: 'Saldo inicial de bienvenida', amount: 5000, date: new Date().toLocaleDateString('es-MX') }]
+  };
+
+  users[user] = newUser;
+  saveUsers(users);
+
+  var s = document.getElementById('register-success');
+  s.textContent = '¡Cuenta creada exitosamente! Iniciando sesión...';
+  s.style.display = 'block';
+
+  setTimeout(() => {
+    setSession(newUser);
+    loadPortal(newUser);
+  }, 1200);
+}
+
+function doLogout() {
+  clearSession();
+  document.getElementById('portal-screen').style.display = 'none';
+  document.getElementById('auth-screen').style.display = 'flex';
+  document.getElementById('l-user').value = '';
+  document.getElementById('l-pass').value = '';
+}
+
+// ── PORTAL LOAD ──
+function loadPortal(user) {
+  document.getElementById('auth-screen').style.display = 'none';
+  var ps = document.getElementById('portal-screen');
+  ps.style.display = 'flex';
+  ps.style.flexDirection = 'column';
+  ps.style.minHeight = '100vh';
+
+  // Set user data
+  document.getElementById('topbar-username').textContent = user.username;
+  document.getElementById('saldo-display').textContent = (user.balance || 0).toLocaleString();
+  document.getElementById('bank-amount').textContent = (user.balance || 0).toLocaleString();
+  document.getElementById('bank-cuenta').textContent = 'Cuenta N° ' + user.dni;
+  document.getElementById('faccion-display').textContent = user.faccion || 'Ninguna';
+
+  // DNI
+  document.getElementById('dni-nombre').textContent = user.nombre;
+  document.getElementById('dni-num').textContent = user.dni;
+  document.getElementById('dni-fecha').textContent = user.fecha || '—';
+  document.getElementById('dni-faccion').textContent = user.faccion || 'Civil';
+  document.getElementById('dni-usuario').textContent = '@' + user.username;
+  document.getElementById('dni-mrz').textContent = user.dni.replace(/-/g,'') + '<<<' + (user.fecha||'').replace(/-/g,'').slice(2);
+  document.getElementById('edit-dni-nombre').value = user.nombre;
+  document.getElementById('edit-dni-fecha').value = user.fecha || '';
+
+  // Transactions
+  renderTransactions(user);
+
+  // Staff counter
+  var users = getUsers();
+  document.getElementById('stat-cuentas').textContent = Object.keys(users).length;
+}
+
+function renderTransactions(user) {
+  var txs = user.transactions || [];
+  var html = txs.slice().reverse().slice(0,8).map(tx =>
+    '<div class="tx-row"><div class="tx-left"><div class="tx-icon ' + (tx.type==='in'?'tx-in':'tx-out') + '"><i class="ti ti-arrow-' + (tx.type==='in'?'down':'up') + '" style="font-size:11px"></i></div><div><div class="tx-desc">' + tx.desc + '</div><div class="tx-date">' + tx.date + '</div></div></div><div class="tx-amount ' + (tx.type==='in'?'tx-plus':'tx-minus') + '">' + (tx.type==='in'?'+':'-') + '$' + (tx.amount||0).toLocaleString() + '</div></div>'
+  ).join('');
+  document.getElementById('bank-tx-list').innerHTML = html || '<div style="text-align:center;padding:1rem;color:var(--muted);font-size:.78rem">Sin movimientos aún</div>';
+  document.getElementById('tx-list').innerHTML = html ? html.split('</div></div></div>')[0] + '</div></div></div>' : '';
+}
+
+// ── PORTAL NAV ──
+var balance = 0, multasPendientes = 2, totalMultas = 3200, selectedDept = '';
+var staffCount = 3;
+
+function goPage(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  var p = document.getElementById('page-' + id);
+  if (p) p.classList.add('active');
+  if (el) el.classList.add('active');
+}
+function goPageBtn(id) {
+  goPage(id, null);
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'" + id + "'")) n.classList.add('active');
+  });
+}
+function switchTab(group, tab, el) {
+  document.querySelectorAll('[id^="' + group + '-"]').forEach(t => t.classList.remove('active'));
+  var tc = document.getElementById(group + '-' + tab);
+  if (tc) tc.classList.add('active');
+  el.closest('.tabs').querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+function openModal(id) { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+// ── BANK ──
+function getSessionUser() {
+  var s = getSession(); if (!s) return null;
+  var users = getUsers(); return users[s.username];
+}
+function saveSessionUser(user) {
+  var users = getUsers(); users[user.username] = user; saveUsers(users);
+  setSession(user);
+}
+function addTx(user, type, desc, amount) {
+  if (!user.transactions) user.transactions = [];
+  user.transactions.push({ type, desc, amount, date: new Date().toLocaleDateString('es-MX') });
+  return user;
+}
+
+function doTransfer() {
+  var amt = parseInt(document.getElementById('tf-amount').value) || 0;
+  var dest = document.getElementById('tf-dest').value.trim().toLowerCase();
+  var concepto = document.getElementById('tf-concepto').value || 'Transferencia';
+  var user = getSessionUser();
+  if (!user) return;
+  if (!dest) { showToast('Ingresa un destinatario'); return; }
+  if (amt <= 0 || amt > user.balance) { showToast('Saldo insuficiente o monto inválido'); return; }
+  var users = getUsers();
+  if (!users[dest]) { showToast('Usuario "' + dest + '" no encontrado'); return; }
+  // Deduct from sender
+  user.balance -= amt;
+  user = addTx(user, 'out', 'Transferencia a @' + dest + ' — ' + concepto, amt);
+  saveSessionUser(user);
+  // Add to receiver
+  users[dest].balance = (users[dest].balance || 0) + amt;
+  users[dest] = addTx(users[dest], 'in', 'Transferencia de @' + user.username + ' — ' + concepto, amt);
+  saveUsers(users);
+  document.getElementById('bank-amount').textContent = user.balance.toLocaleString();
+  document.getElementById('saldo-display').textContent = user.balance.toLocaleString();
+  renderTransactions(user);
+  showToast('$' + amt.toLocaleString() + ' enviados a @' + dest);
+  document.getElementById('tf-amount').value = ''; document.getElementById('tf-dest').value = '';
+}
+
+function doDeposit() {
+  var amt = parseInt(document.getElementById('dep-amount').value) || 0;
+  if (amt <= 0) { showToast('Ingresa un monto válido'); return; }
+  var user = getSessionUser(); if (!user) return;
+  user.balance += amt;
+  user = addTx(user, 'in', 'Depósito en efectivo', amt);
+  saveSessionUser(user);
+  document.getElementById('bank-amount').textContent = user.balance.toLocaleString();
+  document.getElementById('saldo-display').textContent = user.balance.toLocaleString();
+  renderTransactions(user);
+  showToast('$' + amt.toLocaleString() + ' depositados');
+  document.getElementById('dep-amount').value = '';
+}
+
+function doRetiro() {
+  var amt = parseInt(document.getElementById('ret-amount').value) || 0;
+  var user = getSessionUser(); if (!user) return;
+  if (amt <= 0 || amt > user.balance) { showToast('Saldo insuficiente'); return; }
+  user.balance -= amt;
+  user = addTx(user, 'out', 'Retiro en efectivo', amt);
+  saveSessionUser(user);
+  document.getElementById('bank-amount').textContent = user.balance.toLocaleString();
+  document.getElementById('saldo-display').textContent = user.balance.toLocaleString();
+  renderTransactions(user);
+  showToast('$' + amt.toLocaleString() + ' retirados');
+  document.getElementById('ret-amount').value = '';
+}
+
+// ── MULTAS ──
+function pagarMulta(id, monto) {
+  var user = getSessionUser(); if (!user) return;
+  if (user.balance < monto) { showToast('Saldo insuficiente para pagar esta multa'); return; }
+  user.balance -= monto; totalMultas -= monto; multasPendientes--;
+  user = addTx(user, 'out', 'Pago de multa — ' + id, monto);
+  saveSessionUser(user);
+  document.getElementById('bank-amount').textContent = user.balance.toLocaleString();
+  document.getElementById('saldo-display').textContent = user.balance.toLocaleString();
+  document.getElementById('total-multas').textContent = Math.max(0, totalMultas).toLocaleString();
+  document.getElementById('num-multas').textContent = Math.max(0, multasPendientes);
+  document.getElementById('multas-badge').textContent = Math.max(0, multasPendientes);
+  document.getElementById('inicio-multas').textContent = Math.max(0, multasPendientes);
+  var el = document.getElementById(id);
+  if (el) { el.style.opacity = '.35'; el.style.pointerEvents = 'none'; }
+  renderTransactions(user);
+  showToast('Multa pagada: $' + monto.toLocaleString() + ' descontados');
+}
+
+// ── FACCIONES ──
+function solicitarFaccion(name) {
+  document.getElementById('modal-faccion-name').value = name;
+  openModal('modal-faccion');
+}
+function confirmarSolicitud() {
+  var f = document.getElementById('modal-faccion-name').value;
+  closeModal('modal-faccion');
+  document.getElementById('sol-faccion').textContent = f;
+  document.getElementById('sol-fecha').textContent = new Date().toLocaleDateString('es-MX');
+  document.getElementById('sol-pendiente').style.display = 'block';
+  document.getElementById('sol-vacia').style.display = 'none';
+  // Update user faccion
+  var user = getSessionUser(); if (!user) return;
+  user.faccion = f; saveSessionUser(user);
+  document.getElementById('faccion-display').textContent = f;
+  document.getElementById('dni-faccion').textContent = f;
+  showToast('Solicitud enviada a: ' + f);
+  goPageBtn('solicitud');
+}
+function cancelarSolicitud() {
+  document.getElementById('sol-pendiente').style.display = 'none';
+  document.getElementById('sol-vacia').style.display = 'block';
+  showToast('Solicitud cancelada');
+}
+
+// ── DEPARTAMENTOS POLICÍA ──
+function selectDept(el, name) {
+  document.querySelectorAll('.dept-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedDept = name;
+  document.getElementById('dept-selected-name').textContent = name;
+  document.getElementById('dept-form').style.display = 'block';
+  document.getElementById('dept-form').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function confirmarDept() {
+  if (!selectedDept) { showToast('Selecciona un departamento'); return; }
+  document.getElementById('sol-faccion').textContent = selectedDept;
+  document.getElementById('sol-fecha').textContent = new Date().toLocaleDateString('es-MX');
+  document.getElementById('sol-pendiente').style.display = 'block';
+  document.getElementById('sol-vacia').style.display = 'none';
+  var user = getSessionUser(); if (!user) return;
+  user.faccion = selectedDept; saveSessionUser(user);
+  document.getElementById('faccion-display').textContent = selectedDept;
+  document.getElementById('dni-faccion').textContent = selectedDept;
+  showToast('Solicitud enviada a ' + selectedDept);
+  goPageBtn('solicitud');
+}
+
+// ── DNI ──
+function guardarDNI() {
+  var nombre = document.getElementById('edit-dni-nombre').value;
+  var fecha = document.getElementById('edit-dni-fecha').value;
+  var user = getSessionUser(); if (!user) return;
+  user.nombre = nombre; user.fecha = fecha;
+  saveSessionUser(user);
+  document.getElementById('dni-nombre').textContent = nombre;
+  document.getElementById('dni-fecha').textContent = fecha || '—';
+  closeModal('modal-dni'); showToast('DNI actualizado');
+}
+
+// ── SOPORTE ──
+function crearTicket() {
+  var a = document.getElementById('ticket-asunto').value;
+  var d = document.getElementById('ticket-desc').value;
+  if (!a || !d) { showToast('Completa asunto y descripción'); return; }
+  showToast('Ticket creado. El staff te responderá pronto.');
+  document.getElementById('ticket-asunto').value = ''; document.getElementById('ticket-desc').value = '';
+}
+
+// ── POLICÍA ──
+function emitirMulta() {
+  var dni = document.getElementById('m-dni').value;
+  var nombre = document.getElementById('m-nombre').value;
+  var dept = document.getElementById('m-dept').value;
+  if (!dni || !nombre) { showToast('Ingresa DNI y nombre del ciudadano'); return; }
+  showToast('Multa emitida por ' + dept + ' a ' + nombre);
+  document.getElementById('m-dni').value = ''; document.getElementById('m-nombre').value = ''; document.getElementById('m-desc').value = '';
+  // Log
+  var logEl = document.getElementById('staff-log-content');
+  var now = new Date().toLocaleDateString('es-MX') + ' ' + new Date().toLocaleTimeString('es-MX', {hour:'2-digit',minute:'2-digit'});
+  var div = document.createElement('div');
+  div.innerHTML = '<span style="color:var(--gold)">[' + now + ']</span> ' + dept + ' → MULTA emitida a ' + nombre;
+  logEl.insertBefore(div, logEl.firstChild);
+}
+document.addEventListener('DOMContentLoaded', function() {
+  var mArt = document.getElementById('m-articulo');
+  if (mArt) mArt.addEventListener('change', function() {
+    document.getElementById('m-monto').value = this.options[this.selectedIndex].value;
+  });
+});
+
+// ── STAFF ──
+function staffSearch() {
+  document.getElementById('staff-result').style.display = 'block';
+  showToast('Jugador encontrado');
+}
+function aplicarSancion() {
+  var j = document.getElementById('san-jugador').value;
+  var t = document.getElementById('san-tipo').value;
+  if (!j) { showToast('Ingresa el usuario del jugador'); return; }
+  showToast('Sanción aplicada: ' + t + ' a @' + j);
+  var logEl = document.getElementById('staff-log-content');
+  var now = new Date().toLocaleTimeString('es-MX', {hour:'2-digit',minute:'2-digit'});
+  var div = document.createElement('div');
+  div.innerHTML = '<span style="color:var(--gold)">[Hoy ' + now + ']</span> Staff → ' + t + ' a @' + j;
+  logEl.insertBefore(div, logEl.firstChild);
+  document.getElementById('san-jugador').value = ''; document.getElementById('san-motivo').value = '';
+}
+function aplicarBan() {
+  var t = document.getElementById('ban-target').value;
+  var d = document.getElementById('ban-dur').value;
+  if (!t) { showToast('Ingresa el usuario o nombre'); return; }
+  closeModal('modal-ban'); showToast('Ban aplicado a @' + t + ' (' + d + ')');
+}
+function asignarRol() {
+  var dni = document.getElementById('ar-dni').value;
+  var rol = document.getElementById('ar-rol').value;
+  if (!dni) { showToast('Ingresa el usuario del jugador'); return; }
+  showToast('Rol ' + rol + ' asignado a @' + dni);
+}
+
+// ── ROLES PERSONALIZADOS ──
+function updateRolPreview() {
+  var emoji = document.getElementById('nuevo-rol-emoji').value || '🏷️';
+  var nombre = document.getElementById('nuevo-rol-nombre').value || 'Rol';
+  document.getElementById('rol-preview').textContent = emoji + ' ' + nombre;
+}
+function crearRol() {
+  var nombre = document.getElementById('nuevo-rol-nombre').value;
+  var emoji = document.getElementById('nuevo-rol-emoji').value || '🏷️';
+  var bg = document.getElementById('nuevo-rol-bg').value || '#1a2a1a';
+  var color = document.getElementById('nuevo-rol-color').value || '#86efac';
+  if (!nombre) { showToast('Ingresa un nombre para el rol'); return; }
+  var card = document.getElementById('roles-creados-card');
+  card.style.display = 'block';
+  var span = document.createElement('span');
+  span.className = 'rol-tag';
+  span.style.cssText = 'background:' + bg + ';color:' + color + ';border:1px solid ' + color + '44';
+  span.textContent = emoji + ' ' + nombre;
+  document.getElementById('roles-creados').appendChild(span);
+  showToast('Rol "' + nombre + '" creado');
+  document.getElementById('nuevo-rol-nombre').value = '';
+}
+
+// ── STAFF MEMBERS ──
+function addStaff() {
+  var nombre = document.getElementById('ns-nombre').value;
+  var cargo = document.getElementById('ns-cargo').value;
+  var emoji = document.getElementById('ns-emoji').value || '👤';
+  if (!nombre) { showToast('Ingresa el nombre del miembro'); return; }
+  var id = staffCount++;
+  var grid = document.getElementById('staff-grid');
+  var card = document.createElement('div');
+  card.className = 'member-card'; card.setAttribute('data-id', id);
+  card.innerHTML = '<div class="member-avatar" style="background:rgba(200,150,42,.1);color:var(--gold-l)">' + emoji + '</div><div class="member-name" id="sm-name-' + id + '">' + nombre + '</div><div class="member-role" id="sm-role-' + id + '">' + cargo + '</div><span class="badge badge-gold">' + cargo + '</span><div style="margin-top:.6rem;display:flex;gap:.4rem;justify-content:center"><button class="btn btn-outline btn-sm" onclick="editStaff(' + id + ')"><i class="ti ti-edit" style="font-size:11px"></i></button><button class="btn btn-danger btn-sm" onclick="removeStaff(' + id + ')"><i class="ti ti-trash" style="font-size:11px"></i></button></div>';
+  grid.appendChild(card);
+  closeModal('modal-add-staff'); showToast(nombre + ' agregado al staff');
+  document.getElementById('ns-nombre').value = '';
+}
+function editStaff(id) {
+  var el = document.querySelector('[data-id="' + id + '"]'); if (!el) return;
+  document.getElementById('es-nombre').value = document.getElementById('sm-name-' + id).textContent;
+  document.getElementById('es-cargo').value = document.getElementById('sm-role-' + id).textContent;
+  document.getElementById('es-id').value = id;
+  openModal('modal-edit-staff');
+}
+function saveStaff() {
+  var id = document.getElementById('es-id').value;
+  document.getElementById('sm-name-' + id).textContent = document.getElementById('es-nombre').value;
+  document.getElementById('sm-role-' + id).textContent = document.getElementById('es-cargo').value;
+  closeModal('modal-edit-staff'); showToast('Miembro actualizado');
+}
+function removeStaff(id) {
+  var el = document.querySelector('[data-id="' + id + '"]');
+  if (el) { el.style.opacity = '.3'; el.style.pointerEvents = 'none'; }
+  showToast('Miembro eliminado del equipo');
+}
+
+// ── REDES SOCIALES ──
+function editRed(id, nombre, url) {
+  document.getElementById('er-id').value = id;
+  document.getElementById('er-nombre').value = nombre || '';
+  document.getElementById('er-url').value = url || '';
+  openModal('modal-edit-red');
+}
+function saveRed() {
+  var id = document.getElementById('er-id').value;
+  var url = document.getElementById('er-url').value;
+  var linkEl = document.getElementById('red-' + id + '-link');
+  if (linkEl) { linkEl.textContent = url; linkEl.href = url.startsWith('http') ? url : '#'; }
+  closeModal('modal-edit-red'); showToast('Red social actualizada');
+}
+function addRed() {
+  var nombre = document.getElementById('nr-nombre').value;
+  var url = document.getElementById('nr-url').value;
+  var emoji = document.getElementById('nr-emoji').value || '🌐';
+  if (!nombre || !url) { showToast('Completa nombre y URL'); return; }
+  var grid = document.getElementById('redes-grid');
+  var card = document.createElement('div');
+  card.className = 'social-card';
+  card.innerHTML = '<div class="social-icon" style="background:rgba(200,150,42,.1);color:var(--gold);font-size:1.1rem">' + emoji + '</div><div style="flex:1"><div class="social-name">' + nombre + '</div><a href="' + (url.startsWith('http') ? url : '#') + '" target="_blank" class="social-link">' + url + '</a></div>';
+  grid.appendChild(card);
+  closeModal('modal-add-red'); showToast(nombre + ' agregado');
+  document.getElementById('nr-nombre').value = ''; document.getElementById('nr-url').value = '';
+}
+
+// ── REGLAS ──
+function addReglaGen() {
+  var titulo = document.getElementById('rg-titulo').value;
+  var desc = document.getElementById('rg-desc').value;
+  if (!titulo || !desc) { showToast('Completa título y descripción'); return; }
+  var lista = document.getElementById('reglas-gen-lista');
+  var num = lista.querySelectorAll('.rule-item').length + 1;
+  var item = document.createElement('div'); item.className = 'rule-item';
+  item.innerHTML = '<div class="rule-num">' + num + '</div><div class="rule-text"><b>' + titulo + ':</b> ' + desc + '</div>';
+  lista.appendChild(item);
+  closeModal('modal-add-regla-gen'); showToast('Regla ' + num + ' agregada');
+  document.getElementById('rg-titulo').value = ''; document.getElementById('rg-desc').value = '';
+}
+function addReglaRol() {
+  var codigo = document.getElementById('rr-codigo').value || 'R?';
+  var titulo = document.getElementById('rr-titulo').value;
+  var desc = document.getElementById('rr-desc').value;
+  if (!titulo || !desc) { showToast('Completa título y descripción'); return; }
+  var lista = document.getElementById('reglas-rol-lista');
+  var item = document.createElement('div'); item.className = 'rule-item';
+  item.innerHTML = '<div class="rule-num">' + codigo + '</div><div class="rule-text"><b>' + titulo + ':</b> ' + desc + '</div>';
+  lista.appendChild(item);
+  closeModal('modal-add-regla-rol'); showToast('Regla ' + codigo + ' agregada');
+  document.getElementById('rr-codigo').value = ''; document.getElementById('rr-titulo').value = ''; document.getElementById('rr-desc').value = '';
+}
+
+// ── NOTICIAS ──
+function addNoticia() {
+  var titulo = document.getElementById('nn-titulo').value;
+  var contenido = document.getElementById('nn-contenido').value;
+  if (!titulo || !contenido) { showToast('Completa título y contenido'); return; }
+  var lista = document.getElementById('noticias-lista');
+  var fecha = new Date().toLocaleDateString('es-MX');
+  var user = getSession();
+  var div = document.createElement('div'); div.className = 'card'; div.style.marginBottom = '.8rem';
+  div.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="card-title" style="font-size:.82rem">' + titulo + '</div><div style="font-size:.68rem;color:var(--muted)">' + fecha + (user ? ' · @' + user.username : '') + '</div></div><span class="badge badge-open">Nuevo</span></div><div style="font-size:.75rem;color:var(--muted);margin-top:.6rem;line-height:1.45">' + contenido + '</div>';
+  lista.insertBefore(div, lista.firstChild);
+  closeModal('modal-add-noticia'); showToast('Noticia publicada');
+  document.getElementById('nn-titulo').value = ''; document.getElementById('nn-contenido').value = '';
+}
+
+// ── EDITOR ──
+function toggleEditor() { document.getElementById('editorPanel').classList.toggle('open'); }
+function setVar(name, val) { document.documentElement.style.setProperty(name, val); }
+function lightenHex(hex, amt) {
+  hex = hex.replace('#', ''); if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
+  var n = parseInt(hex, 16);
+  var r = Math.min(255, (n >> 16) + amt), g = Math.min(255, ((n >> 8) & 0xff) + amt), b = Math.min(255, (n & 0xff) + amt);
+  return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+function darkenHex(hex, amt) {
+  hex = hex.replace('#', ''); if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
+  var n = parseInt(hex, 16);
+  var r = Math.max(0, (n >> 16) - amt), g = Math.max(0, ((n >> 8) & 0xff) - amt), b = Math.max(0, (n & 0xff) - amt);
+  return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+function updateServerName(val) {
+  ['auth-logo-name', 'auth-server-name', 'auth-footer-name', 'topbar-server-name'].forEach(id => {
+    var el = document.getElementById(id); if (el) el.textContent = val;
+  });
+}
+function exportHTML() {
+  var html = document.documentElement.outerHTML;
+  var blob = new Blob([html], { type: 'text/html' });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'jalisco-rp-portal.html'; a.click();
+  showToast('Portal descargado correctamente');
+}
+
+// ── INIT ──
+(function() {
+  var session = getSession();
+  if (session) {
+    var users = getUsers();
+    var user = users[session.username];
+    if (user) { loadPortal(user); } else { clearSession(); }
+  }
+})();
+</script>
+
+</body>
+</html>
+ENDOFFILE
+echo "Creado: $(wc -c < /mnt/user-data/outputs/jalisco-rp-completo.html) bytes"
+Salida
+
+Command argument is 127_452 bytes, exceeding the 100_000-byte per-argument limit. For large content, pipe via stdin or use a file-write API instead of embedding the content inline in the command. Argument preview: 'cat > /mnt/user-data/outputs/jalisco-rp-completo.html << \'ENDOFFILE\'\n<!DOCTYPE html>\n<html lang="es">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0'
